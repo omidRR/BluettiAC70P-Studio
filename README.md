@@ -2,7 +2,25 @@
 
 > Monorepo containing both **BLUETTI AC70P Studio (Windows Desktop + Responsive Web Dashboard)** and **BLUETTI AC70P Studio Android (`com.voltedge.bluetti.ac70p`)**, built cleanly in pure **C# / .NET 10** with direct BLE ECDH V2 encryption, Modbus RTU register decoding, SQLite historical telemetry, and zero external cloud dependencies.
 
-[English Documentation](#english) · [مستندات فارسی](#persian)
+[English Documentation](#english) · [Screenshots](#screenshots) · [مستندات فارسی](#persian)
+
+---
+
+<a id="screenshots"></a>
+
+## Screenshots · تصاویر محیط برنامه
+
+### Native Android App & Responsive Mobile Web (Dark & Light Modes)
+
+| Live Device & Topology | Energy & Voltage Charts | Controls & SoC Protection | 10-Cell Diagnostics & System |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/mobile-home-dark.png" width="210" alt="Android Dark Home" /> | <img src="docs/screenshots/mobile-charts-light.png" width="210" alt="Mobile Light Charts" /> | <img src="docs/screenshots/mobile-settings-light.png" width="210" alt="Mobile Light Settings" /> | <img src="docs/screenshots/mobile-system-light.png" width="210" alt="Mobile System & Cells" /> |
+
+### Windows Desktop Dashboard (`>= 768px`)
+
+| Battery Telemetry & ETA | Live Power Flow Topology | Historical Analytics & Power Mix |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/desktop-soc-gauge.jpg" width="290" alt="Desktop SoC Gauge" /> | <img src="docs/screenshots/desktop-power-flow.jpg" width="380" alt="Desktop Power Flow" /> | <img src="docs/screenshots/desktop-charts.jpg" width="380" alt="Desktop Charts" /> |
 
 ---
 
