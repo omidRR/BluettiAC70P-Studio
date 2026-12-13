@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BLUETTI AC70P Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080c11'/%3E%3Crect x='18' y='16' width='28' height='36' rx='6' fill='none' stroke='%2310b981' stroke-width='4'/%3E%3Cpath d='M26 11h12v5H26z' fill='%2310b981'/%3E%3Cpath d='M34 24l-7 10h6l-1 8 7-10h-6z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+    #appFrame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+  </style>
+  <script>
+    (function () {
+      try {
+        const theme = localStorage.getItem('ac70p_theme') || 'dark';
+        document.documentElement.style.backgroundColor = theme === 'light' ? '#f3f6fa' : '#070b10';
+      } catch { }
+    })();
+  </script>
+</head>
+<body>
+  <iframe id="appFrame" title="BLUETTI AC70P Studio"></iframe>
+  <script>
+    (function () {
+      const frame = document.getElementById('appFrame');
+      const mq = window.matchMedia('(max-width: 767px)');
+      let currentTarget = '';
+
+      function syncFrame() {
+        const nextTarget = mq.matches ? '/mobile.html' : '/desktop.html';
+        if (nextTarget === currentTarget) return;
+        currentTarget = nextTarget;
+        const hash = !mq.matches && window.location.hash ? window.location.hash : '';
+        frame.src = nextTarget + hash;
+      }
+
+      frame.addEventListener('load', () => {
+        try {
+          if (frame.contentDocument?.title) document.title = frame.contentDocument.title;
+        } catch { }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ac70p_theme') {
+          document.documentElement.style.backgroundColor = e.newValue === 'light' ? '#f3f6fa' : '#070b10';
+        }
+      });
+
+      if (mq.addEventListener) mq.addEventListener('change', syncFrame);
+      else mq.addListener(syncFrame);
+
+      syncFrame();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <!-- Outer Power Ring -->
+  <path
+      android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z"
+      android:strokeWidth="3.2"
+      android:strokeLineCap="round"
+      android:fillColor="#00000000">
+    <aapt:attr name="android:strokeColor">
+      <gradient
+          android:type="linear"
+          android:startX="23"
+          android:startY="23"
+          android:endX="85"
+          android:endY="85"
+          android:startColor="#38BDF8"
+          android:endColor="#34D399" />
+    </aapt:attr>
+  </path>
+
+  <!-- Sleek Battery Outline -->
+  <path
+      android:pathData="M47,33 L61,33 L61,36 L47,36 Z"
+      android:fillColor="#34D399" />
+  <path
+      android:pathData="M40,36 L68,36 Q72,36 72,40 L72,69 Q72,73 68,73 L40,73 Q36,73 36,69 L36,40 Q36,36 40,36 Z"
+      android:strokeWidth="2.8"
+      android:strokeColor="#E2E8F0"
+      android:fillColor="#11202F" />
+
+  <!-- Glowing Energy Bolt -->
+  <path android:pathData="M56.5,43 L46.5,56 L53.5,56 L51.5,67 L61.5,53 L54.5,53 Z">
+    <aapt:attr name="android:fillColor">
+      <gradient
+          android:type="linear"
+          android:startX="46"
+          android:startY="43"
+          android:endX="62"
+          android:endY="67"
+          android:startColor="#38BDF8"
+          android:endColor="#34D399" />
+    </aapt:attr>
+  </path>
+</vector>

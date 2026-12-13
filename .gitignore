@@ -1,0 +1,30 @@
+# Legacy reference folder (not part of the C# suite)
+/bluetti-watcher-src/
+
+# .NET / Visual Studio / IDE artifacts
+**/bin/
+**/obj/
+**/publish/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Compiled mobile packages & signatures
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Runtime SQLite databases & logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+*.log
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store

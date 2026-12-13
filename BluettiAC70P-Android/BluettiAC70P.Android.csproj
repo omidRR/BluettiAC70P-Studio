@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BluettiAC70P.Android</RootNamespace>
+    <AssemblyName>BluettiAC70P.Studio</AssemblyName>
+
+    <!-- Cool Package Identity & App Metadata -->
+    <ApplicationId>com.voltedge.bluetti.ac70p</ApplicationId>
+    <ApplicationTitle>BLUETTI AC70P Studio</ApplicationTitle>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <AndroidManifest>AndroidManifest.xml</AndroidManifest>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+
+    <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == '' and Exists('C:\Program Files (x86)\Android\android-sdk')">C:\Program Files (x86)\Android\android-sdk</AndroidSdkDirectory>
+    <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == '' and Exists('C:\Program Files\Android\openjdk\jdk-21.0.8')">C:\Program Files\Android\openjdk\jdk-21.0.8</JavaSdkDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <TrimmerRootAssembly Include="BluettiAC70P.Studio" RootMode="All" />
+    <Reference Include="Mono.Android.Export" />
+  </ItemGroup>
+
+  <!-- Share exact pure C# models, crypto, and Modbus codec with Desktop build -->
+  <ItemGroup>
+    <Compile Include="..\BluettiAC70P\Models\Ac70pModels.cs" Link="Models\Ac70pModels.cs" />
+    <Compile Include="..\BluettiAC70P\Models\DeviceCatalog.cs" Link="Models\DeviceCatalog.cs" />
+    <Compile Include="..\BluettiAC70P\Bluetooth\BluettiCrypto.cs" Link="Bluetooth\BluettiCrypto.cs" />
+    <Compile Include="..\BluettiAC70P\Bluetooth\ModbusCodec.cs" Link="Bluetooth\ModbusCodec.cs" />
+  </ItemGroup>
+
+</Project>
