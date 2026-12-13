@@ -10,17 +10,19 @@
 
 ## Screenshots · تصاویر محیط برنامه
 
-### Native Android App & Responsive Mobile Web (Dark & Light Modes)
+### Windows Desktop Dashboard (`>= 768px`, Dark Mode)
 
-| Live Device & Topology | Energy & Voltage Charts | Controls & SoC Protection | 10-Cell Diagnostics & System |
+| Live Energy Flow, SoC & 10-Cell Monitor | Controls, Hidden Settings & SoC Protection |
+| :---: | :---: |
+| <img src="docs/screenshots/desktop-overview-dark.png" width="480" alt="Desktop Overview Dark" /> | <img src="docs/screenshots/desktop-controls-dark.png" width="480" alt="Desktop Controls & SoC Protection Dark" /> |
+| **Dual-Axis Telemetry Charts & Instant Power Mix** | **Hardware Architecture, BLE Log & System Specs** |
+| <img src="docs/screenshots/desktop-charts-dark.png" width="480" alt="Desktop Charts Dark" /> | <img src="docs/screenshots/desktop-specs-dark.png" width="480" alt="Desktop System Specs & BLE Log Dark" /> |
+
+### Mobile Responsive Dev Mode (`< 768px`) & Native Android App (Dark Mode)
+
+| Device Home & AC70P Flow | Energy & Voltage Charts | Controls & SoC Protection | 10-Cell Diagnostics & Specs |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/mobile-home-dark.png" width="210" alt="Android Dark Home" /> | <img src="docs/screenshots/mobile-charts-light.png" width="210" alt="Mobile Light Charts" /> | <img src="docs/screenshots/mobile-settings-light.png" width="210" alt="Mobile Light Settings" /> | <img src="docs/screenshots/mobile-system-light.png" width="210" alt="Mobile System & Cells" /> |
-
-### Windows Desktop Dashboard (`>= 768px`)
-
-| Battery Telemetry & ETA | Live Power Flow Topology | Historical Analytics & Power Mix |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/desktop-soc-gauge.jpg" width="290" alt="Desktop SoC Gauge" /> | <img src="docs/screenshots/desktop-power-flow.jpg" width="380" alt="Desktop Power Flow" /> | <img src="docs/screenshots/desktop-charts.jpg" width="380" alt="Desktop Charts" /> |
+| <img src="docs/screenshots/mobile-home-dark.png" width="210" alt="Mobile Dark Home" /> | <img src="docs/screenshots/mobile-charts-dark.png" width="210" alt="Mobile Dark Charts" /> | <img src="docs/screenshots/mobile-settings-dark.png" width="210" alt="Mobile Dark Settings" /> | <img src="docs/screenshots/mobile-system-dark.png" width="210" alt="Mobile Dark System & Cells" /> |
 
 ---
 
