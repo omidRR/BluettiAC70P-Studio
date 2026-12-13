@@ -5,6 +5,9 @@
 **/bin/
 **/obj/
 **/publish/
+**/publish-single/
+*.exe
+*.dll
 *.user
 *.suo
 .vs/

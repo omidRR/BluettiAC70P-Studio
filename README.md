@@ -92,12 +92,12 @@ The Windows backend binds `http://127.0.0.1:18950` (configurable with `--port`) 
 - **.NET 10 SDK** (`10.0+`)
 - For Android APK builds: `.NET android` workload (`dotnet workload install android`) + Android SDK (`API 35+` / min `API 26`) + JDK 21.
 
-#### Build & Run Windows / Web Studio
+#### Build & Run Windows Standalone Single-File Studio (`win-x64`)
+All `wwwroot` web assets are embedded inside the assembly (`EmbeddedWwwrootFileProvider`), and launching the executable automatically opens `http://127.0.0.1:18950/` in the default browser (pass `--no-browser` to run headless):
+
 ```powershell
-dotnet publish BluettiAC70P\BluettiAC70P.csproj -c Release -o BluettiAC70P\publish
-cd BluettiAC70P\publish
-.\BluettiAC70P.exe --port 18950
-# Open http://127.0.0.1:18950/ in your browser
+dotnet publish BluettiAC70P\BluettiAC70P.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o BluettiAC70P\publish-single
+.\BluettiAC70P\publish-single\BluettiAC70P.exe
 ```
 
 #### Build Android APK (`arm64`)
@@ -134,5 +134,7 @@ adb install -r path\to\com.voltedge.bluetti.ac70p-Signed.apk
 > [!NOTE]
 > پاوراستیشن **BLUETTI AC70P** هم‌زمان فقط **یک اتصال بلوتوث فعال** را می‌پذیرد. بنابراین هنگام استفاده از نسخه ویندوز، باید اتصال اپ گوشی (یا اپ رسمی بلوتی) قطع باشد و برعکس.
 
-### دریافت نسخه آماده اندروید
-نسخه کامپایل‌شده APK در بخش **Releases** همین مخزن با نام `BLUETTI-AC70P-Studio-v1.0-arm64.apk` قابل دانلود است.
+### دریافت نسخه‌های آماده (ویندوز و اندروید)
+فایل‌های کامپایل‌شده آماده اجرا بدون نیاز به پیش‌نیاز در بخش **Releases** همین مخزن قرار دارند:
+- **نسخه ویندوز (تک‌فایل اجرایی بدون نیاز به پیش‌نیاز):** `BLUETTI-AC70P-Studio-v1.0-win-x64.exe` *(بلافاصله پس از اجرا، مرورگر را به‌صورت خودکار باز می‌کند)*
+- **نسخه اندروید:** `BLUETTI-AC70P-Studio-v1.0-arm64.apk`
