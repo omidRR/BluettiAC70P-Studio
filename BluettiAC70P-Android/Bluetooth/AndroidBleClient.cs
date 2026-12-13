@@ -381,7 +381,30 @@ internal sealed class AndroidBleClient : IAsyncDisposable
             }
 
             if (notify is null || write is null)
-                throw new IOException("سرویس GATT بلوتی (FF01/FF02) روی دستگاه یافت نشد.");
+            {
+                await Task.Delay(450, ct);
+                _servicesTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                if (_gatt.DiscoverServices())
+                {
+                    await _servicesTcs.Task.WaitAsync(connTimeout.Token);
+                    var retrySvc = _gatt.Services?.FirstOrDefault(s =>
+                        s.GetCharacteristic(NotifyUuid) is not null &&
+                        s.GetCharacteristic(WriteUuid) is not null);
+                    notify ??= retrySvc?.GetCharacteristic(NotifyUuid);
+                    write ??= retrySvc?.GetCharacteristic(WriteUuid);
+                    if ((notify is null || write is null) && _gatt.Services is not null)
+                    {
+                        foreach (var s in _gatt.Services!)
+                        {
+                            notify ??= s.GetCharacteristic(NotifyUuid);
+                            write ??= s.GetCharacteristic(WriteUuid);
+                        }
+                    }
+                }
+            }
+
+            if (notify is null || write is null)
+                throw new IOException("سرویس GATT بلوتی (FF01/FF02) روی دستگاه یافت نشد (ممکن است دستگاه به سیستم یا برنامه دیگری متصل باشد).");
 
             _notifyChar = notify;
             _writeChar = write;
@@ -389,10 +412,10 @@ internal sealed class AndroidBleClient : IAsyncDisposable
             await EnableNotificationsAsync(_gatt, notify, connTimeout.Token);
 
             using var kexWaitCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            kexWaitCts.CancelAfter(TimeSpan.FromSeconds(6));
+            kexWaitCts.CancelAfter(TimeSpan.FromSeconds(8));
             try
             {
-                var firstWait = Task.Delay(1500, ct);
+                var firstWait = Task.Delay(3500, ct);
                 var completed = await Task.WhenAny(_kexReadyTcs.Task, firstWait);
                 if (completed == _kexReadyTcs.Task)
                 {
@@ -406,7 +429,29 @@ internal sealed class AndroidBleClient : IAsyncDisposable
                 }
                 else
                 {
-                    _log($"دستگاه {_deviceName}: اتصال باز آماده شد.");
+                    // Probe once to trigger delayed KEX or verify plain Modbus
+                    using var probeCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    probeCts.CancelAfter(TimeSpan.FromMilliseconds(2500));
+                    byte[]? probeResp = null;
+                    try
+                    {
+                        probeResp = await SendModbusCommandAsync(ModbusCodec.BuildReadRequest(102, 1), ModbusCodec.FunctionRead, probeCts.Token);
+                    }
+                    catch { /* handled below */ }
+
+                    if (_isEncrypted || _crypto.HasStartedHandshake)
+                    {
+                        await _kexReadyTcs.Task.WaitAsync(kexWaitCts.Token);
+                        _log($"دستگاه {_deviceName}: دست‌دهی رمزنگاری بلوتی تکمیل شد.");
+                    }
+                    else if (probeResp is { Length: >= 2 })
+                    {
+                        _log($"دستگاه {_deviceName}: اتصال باز آماده شد.");
+                    }
+                    else
+                    {
+                        throw new IOException("دستگاه AC70P به دست‌دهی بلوتوث پاسخ نداد (ممکن است هنوز به دستگاه دیگری متصل باشد).");
+                    }
                 }
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -516,6 +561,9 @@ internal sealed class AndroidBleClient : IAsyncDisposable
                     acInW = ModbusCodec.ReadUInt16(b140, 140, 146);
                 }
             }
+
+            if (b100 is null && b122 is null && dcOutW is null)
+                throw new IOException("ارتباط با رجیسترهای اصلی AC70P برقرار نشد؛ اتصال مجدد انجام می‌شود.");
 
             var b154 = await TryReadBlockAsync(154, 1, ct);
             if (b154 is { Length: >= 2 })
@@ -664,6 +712,9 @@ internal sealed class AndroidBleClient : IAsyncDisposable
                 else if (totalOut > totalIn)
                     minEmpty = (int)Math.Round((soc.Value / 100.0 * capWh) / Math.Max(totalOut - totalIn, 1) * 60.0);
             }
+
+            if (!soc.HasValue && !packVolt.HasValue && b100 is null && b122 is null)
+                throw new IOException("پاسخی از رجیسترهای AC70P دریافت نشد؛ نشست بلوتوث بازنشانی می‌شود.");
 
             return new Ac70pTelemetry
             {

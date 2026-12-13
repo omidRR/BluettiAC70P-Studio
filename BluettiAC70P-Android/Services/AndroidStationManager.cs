@@ -44,6 +44,7 @@ internal sealed class AndroidStationManager : IAsyncDisposable
     private int _consecutiveFailures;
     private bool _started;
     private DateTimeOffset _lastSavedHistoryAt = DateTimeOffset.MinValue;
+    private long _connectionEpoch;
 
     public AndroidStationManager(Context context)
     {
@@ -281,10 +282,10 @@ internal sealed class AndroidStationManager : IAsyncDisposable
 
     public async Task<(bool Connected, bool AlreadyConnected, BleDeviceCandidate? Selected, BleScanResult Scan)> AutoDetectAndConnectAsync(CancellationToken ct)
     {
-        if (BuildActiveConnectedCandidate() is { } active)
+        if (BuildActiveConnectedCandidate() is { } active && LatestTelemetry.Connected && LatestTelemetry.Soc.HasValue)
         {
             await PollOnceAsync(ct);
-            if (LatestTelemetry.Connected)
+            if (LatestTelemetry.Connected && LatestTelemetry.Soc.HasValue)
                 return (true, true, active, new BleScanResult("on", [active]));
         }
 
@@ -314,12 +315,15 @@ internal sealed class AndroidStationManager : IAsyncDisposable
         lock (_stateLock)
         {
             _consecutiveFailures = 0;
+            if (!alreadyTarget)
+                _connectionEpoch++;
             _config = _config with { MacAddress = normalizedMac, DeviceName = normalizedName };
             updated = _config;
             if (!alreadyTarget)
             {
                 _latest = _latest with
                 {
+                    Connected = false,
                     MacAddress = updated.MacAddress,
                     DeviceName = updated.DeviceName,
                     StatusNote = "در حال اتصال بلوتوث...",
@@ -336,12 +340,15 @@ internal sealed class AndroidStationManager : IAsyncDisposable
         }
 
         await PollOnceAsync(ct);
+        if (!LatestTelemetry.Connected)
+            throw new IOException(LatestTelemetry.LastError ?? "اتصال به دستگاه بلوتوث برقرار نشد.");
     }
 
     public async Task DisconnectAsync()
     {
         lock (_stateLock)
         {
+            _connectionEpoch++;
             _consecutiveFailures = 0;
             _config = _config with { MacAddress = string.Empty, DeviceName = string.Empty };
             _latest = _latest with
@@ -355,6 +362,17 @@ internal sealed class AndroidStationManager : IAsyncDisposable
         }
         _store.SaveConfig(_config);
         await _ble.DisconnectAsync();
+        lock (_stateLock)
+        {
+            _latest = _latest with
+            {
+                Connected = false,
+                MacAddress = string.Empty,
+                DeviceName = string.Empty,
+                StatusNote = "اتصال قطع شد",
+                LastError = null
+            };
+        }
         _store.AddEvent("disconnect", "اتصال توسط کاربر قطع شد.");
     }
 
@@ -419,7 +437,13 @@ internal sealed class AndroidStationManager : IAsyncDisposable
         await _pollLock.WaitAsync(ct);
         try
         {
-            var cfg = CurrentConfig;
+            AppConfig cfg;
+            long epoch;
+            lock (_stateLock)
+            {
+                cfg = _config;
+                epoch = _connectionEpoch;
+            }
             if (string.IsNullOrEmpty(cfg.MacAddress))
                 return;
 
@@ -431,6 +455,8 @@ internal sealed class AndroidStationManager : IAsyncDisposable
                 var reading = await _ble.PollAc70pAsync(ct);
                 lock (_stateLock)
                 {
+                    if (epoch != _connectionEpoch || string.IsNullOrEmpty(_config.MacAddress))
+                        return;
                     _consecutiveFailures = 0;
                     _latest = reading;
                 }
@@ -443,11 +469,24 @@ internal sealed class AndroidStationManager : IAsyncDisposable
             }
             catch (Exception ex) when (!ct.IsCancellationRequested)
             {
-                int failCount;
+                int failCount = 0;
+                bool stale;
                 lock (_stateLock)
                 {
-                    _consecutiveFailures++;
-                    failCount = _consecutiveFailures;
+                    stale = epoch != _connectionEpoch || string.IsNullOrEmpty(_config.MacAddress);
+                    if (!stale)
+                    {
+                        _consecutiveFailures++;
+                        failCount = _consecutiveFailures;
+                    }
+                }
+                if (stale)
+                {
+                    await _ble.DisconnectAsync();
+                    return;
+                }
+                lock (_stateLock)
+                {
                     _latest = _latest with
                     {
                         Connected = false,
