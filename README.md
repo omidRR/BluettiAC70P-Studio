@@ -87,6 +87,7 @@ Both platforms share core telemetry models, device auto-detection, Modbus codec,
 - **Adaptive Web & Native Android UI:**
   - **PC View (`>= 768px`):** Wide multi-card Glass Dashboard (`desktop.html`) with SVG SoC ring, 3-column live power flow, dual synchronized Chart.js analytics (`1h`, `4h`, `24h`, `7d`), and hardware/register workbench.
   - **Mobile Web (`< 768px`) & Native APK:** Anker Power / SOLIX–inspired 4-tab shell (**Device**, **Charts**, **Settings**, **System**) with genuine BLUETTI AC70P product cutout, animated SVG flow conduits, and full Dark & Light (`وایت‌مود`) theme sync.
+  - **Instant Bilingual Switcher (`FA RTL / EN LTR`):** Live language toggle across both Windows Web & Android that flips page directionality (`rtl` <-> `ltr`), SVG energy conduits, toggle switches, typography (`Vazirmatn` / `Inter`), dual-axis Chart.js scales, register inspector rows, event stream, and help modals.
   - Works **100% offline** (bundled `Vazirmatn.woff2`, `tailwind.js`, `chart.umd.min.js`).
 
 ### Local REST Endpoints (Windows Server)
@@ -149,6 +150,7 @@ adb install -r path\to\com.voltedge.bluetti.ac70p-Signed.apk
 - **دو رابط کاربری مجزا و هماهنگ:**
   - **نسخه پیسی و مرورگر (`>= 768px`):** داشبورد کامل چندبخشی با گیج دایره‌ای SoC، دیاگرام جریان توان، نمودارهای ۱ ساعت / ۴ ساعت / ۲۴ ساعت / ۷ روز و جدول رجیسترهای مخفی.
   - **نسخه ریسپانسیو موبایل (`< 768px`) و اپلیکیشن اندروید:** طراحی اختصاصی ۴ تبه (**دستگاه**، **نمودارها**، **تنظیمات**، **سیستم**) با الهام از اپ **Anker Power**، تصویر اصلی برش‌خورده **BLUETTI AC70P**، وایت‌مود و دارک‌مود کامل (همگام با نوار وضعیت اندروید) و کارکرد ۱۰۰٪ آفلاین با فونت **وزیرمتن**.
+  - **انتخابگر زنده زبان (`FA / EN`) با چیدمان راست‌چین و چپ‌چین حرفه‌ای:** تغییر آنی زبان در هر دو نسخه ویندوز و اندروید همراه با چرخش خودکار خطوط جریان انرژی (SVG)، جهت سوییچ‌ها، محورها و راهنمای نمودارها، ترجمه جدول رجیسترها، رویدادهای بلوتوث و راهنماها.
 
 ### نکته مهم درباره بلوتوث AC70P
 > [!NOTE]

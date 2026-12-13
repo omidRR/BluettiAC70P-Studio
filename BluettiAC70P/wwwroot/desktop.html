@@ -22,6 +22,17 @@
       font-display: swap;
     }
     * { font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; box-sizing: border-box; }
+    html[dir="ltr"] * { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .bidi-start { text-align: right; }
+    html[dir="ltr"] .bidi-start { text-align: left; }
+    .text-start { text-align: start; }
+    .rtl-flip-svg { transition: transform .25s ease; }
+    html[dir="ltr"] .rtl-flip-svg { transform: scaleX(-1); }
+    .edge-start-emerald { border-inline-start: 2px solid rgba(52, 211, 153, 0.4); }
+    .edge-start-amber { border-inline-start: 2px solid rgba(251, 191, 36, 0.4); }
+    .edge-end-sky { border-inline-end: 2px solid rgba(56, 189, 248, 0.4); }
+    .edge-end-purple { border-inline-end: 2px solid rgba(192, 132, 252, 0.4); }
+    .event-item { border-inline-start-width: 2px; border-inline-start-style: solid; }
     body {
       background:
         radial-gradient(circle at 12% -8%, rgba(16, 185, 129, 0.14), transparent 42%),
@@ -148,6 +159,7 @@
       content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
       border-radius: 50%; background: #cbd5e1; transition: all .24s cubic-bezier(.4,0,.2,1);
     }
+    html[dir="ltr"] .md-switch::after { right: auto; left: 3px; }
     .md-switch.on {
       background: rgba(16, 185, 129, 0.25); border-color: #34d399;
       box-shadow: 0 0 16px rgba(16, 185, 129, 0.22);
@@ -155,6 +167,7 @@
     .md-switch.on::after {
       right: 27px; background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
     }
+    html[dir="ltr"] .md-switch.on::after { right: auto; left: 27px; }
     .md-switch:disabled { opacity: .45; cursor: not-allowed; }
     .tabular { font-variant-numeric: tabular-nums; }
     .ico { width: 18px; height: 18px; display: inline-block; flex-shrink: 0; }
@@ -235,14 +248,14 @@
             <h1 class="text-sm sm:text-lg font-extrabold tracking-tight truncate">BLUETTI AC70P Studio</h1>
             <span id="connBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
               <span id="connDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-              <span id="connText">در حال بررسی...</span>
+              <span id="connText" data-i18n="checking">در حال بررسی...</span>
             </span>
             <span id="encBadge" class="hidden items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-              ECDH رمزنگاری‌شده
+              <span data-i18n="encBadge">ECDH رمزنگاری‌شده</span>
             </span>
           </div>
-          <p id="subHeader" class="text-[11px] text-slate-400 mt-0.5 truncate tabular">در حال شناسایی خودکار مدل و ظرفیت...</p>
+          <p id="subHeader" class="text-[11px] text-slate-400 mt-0.5 truncate tabular" data-i18n="detectingModel">در حال شناسایی خودکار مدل و ظرفیت...</p>
         </div>
       </div>
 
@@ -252,32 +265,32 @@
           <div id="navSlider" class="nav-slider opacity-0"></div>
           <a href="#sec-overview" data-sec="sec-overview" class="nav-item active">
             <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>نمای زنده</span>
+            <span data-i18n="navOverview">نمای زنده</span>
           </a>
           <a href="#sec-controls" data-sec="sec-controls" class="nav-item">
             <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-            <span>کنترل‌ها</span>
+            <span data-i18n="navControls">کنترل‌ها</span>
           </a>
           <a href="#sec-hidden" data-sec="sec-hidden" class="nav-item text-amber-300/90">
             <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-            <span>تنظیمات مخفی</span>
+            <span data-i18n="navHidden">تنظیمات مخفی</span>
           </a>
           <a href="#sec-charts" data-sec="sec-charts" class="nav-item">
             <svg class="w-3.5 h-3.5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span>نمودارها</span>
+            <span data-i18n="navCharts">نمودارها</span>
           </a>
           <a href="#sec-specs" data-sec="sec-specs" class="nav-item">
             <svg class="w-3.5 h-3.5 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-            <span>مشخصات فنی</span>
+            <span data-i18n="navSpecs">مشخصات فنی</span>
           </a>
         </div>
       </nav>
 
       <div class="flex items-center gap-2 flex-wrap order-2 xl:order-3">
 
-        <div title="بازه بروزرسانی زنده اطلاعات (ثانیه)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/85 border border-slate-700/80 text-xs font-bold shadow-sm hover:border-emerald-400/40 transition">
+        <div data-i18n-title="pollRateTitle" title="بازه بروزرسانی زنده اطلاعات (ثانیه)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/85 border border-slate-700/80 text-xs font-bold shadow-sm hover:border-emerald-400/40 transition">
           <svg id="pollSyncIco" class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-          <span class="hidden sm:inline text-slate-400 text-[11px]">رفرش:</span>
+          <span class="hidden sm:inline text-slate-400 text-[11px]" data-i18n="refreshLbl">رفرش:</span>
           <select id="cfgPollSec" onchange="savePollRate(this.value)" class="bg-transparent text-emerald-300 font-extrabold text-xs outline-none cursor-pointer tabular">
             <option value="2" class="bg-slate-900 text-slate-100">۲ ثانیه</option>
             <option value="5" selected class="bg-slate-900 text-slate-100">۵ ثانیه</option>
@@ -288,13 +301,20 @@
           </select>
         </div>
 
-        <button id="openBleModalBtn" type="button" title="مدیریت بلوتوث، اسکن دستگاه‌ها و اتصال خودکار" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-l from-sky-400 via-teal-400 to-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+        <button id="openBleModalBtn" type="button" data-i18n-title="bleBtnTitle" title="مدیریت بلوتوث، اسکن دستگاه‌ها و اتصال خودکار" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-l from-sky-400 via-teal-400 to-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/></svg>
-          <span>بلوتوث و اتصال خودکار</span>
+          <span data-i18n="bleConnectBtn">بلوتوث و اتصال خودکار</span>
         </button>
 
-        <button id="themeBtn" type="button" title="تغییر تم" class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition cursor-pointer">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <button id="themeBtn" type="button" data-i18n-title="themeBtnTitle" title="تغییر تم" class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition cursor-pointer">
+          <svg id="themeSunIco" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="themeMoonIco" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button id="langBtn" type="button" title="Switch Language / تغییر زبان" class="h-9 px-2.5 rounded-full inline-flex items-center gap-1 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-black transition cursor-pointer">
+          <span id="langTagFa">FA</span>
+          <span class="opacity-35">/</span>
+          <span id="langTagEn">EN</span>
         </button>
       </div>
     </div>
@@ -309,11 +329,11 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </div>
         <div>
-          <div id="alertTitle" class="text-sm font-bold text-amber-300">نیاز به اتصال بلوتوث</div>
+          <div id="alertTitle" class="text-sm font-bold text-amber-300" data-i18n="needBle">نیاز به اتصال بلوتوث</div>
           <div id="alertDesc" class="text-xs text-slate-300 mt-0.5"></div>
         </div>
       </div>
-      <button onclick="openBleModal(true)" class="px-4 py-2 rounded-full text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition cursor-pointer">اسکن و اتصال مجدد</button>
+      <button onclick="openBleModal(true)" data-i18n="scanReconnectBtn" class="px-4 py-2 rounded-full text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition cursor-pointer">اسکن و اتصال مجدد</button>
     </div>
 
     <!-- Skeleton Loader -->
@@ -344,7 +364,7 @@
           <div class="relative flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-              وضعیت لحظه‌ای باتری LiFePO4
+              <span data-i18n="statusHeroTitle">وضعیت لحظه‌ای باتری LiFePO4</span>
               <button type="button" class="info-btn" onclick="showInfo('soc')">i</button>
             </span>
             <span id="stateChip" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800/90 text-emerald-300 border border-emerald-400/25 shadow-sm">--</span>
@@ -400,19 +420,19 @@
           <!-- Symmetric 2x2 Battery Micro Analytics -->
           <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-800/70">
             <div class="md-subcard px-3 py-2.5 text-center border-b-2 border-b-sky-400/30">
-              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1">ولتاژ پک <button type="button" class="info-btn" onclick="showInfo('packVolt')">i</button></div>
+              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="packVolt">ولتاژ پک</span> <button type="button" class="info-btn" onclick="showInfo('packVolt')">i</button></div>
               <div id="packVoltVal" dir="ltr" class="text-sm sm:text-base font-extrabold tabular mt-1 text-slate-100">-- V</div>
             </div>
             <div class="md-subcard px-3 py-2.5 text-center border-b-2 border-b-amber-400/30">
-              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1">جریان پک <button type="button" class="info-btn" onclick="showInfo('packAmp')">i</button></div>
+              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="packAmp">جریان پک</span> <button type="button" class="info-btn" onclick="showInfo('packAmp')">i</button></div>
               <div id="packAmpVal" dir="ltr" class="text-sm sm:text-base font-extrabold tabular mt-1 text-amber-200">-- A</div>
             </div>
             <div class="md-subcard px-3 py-2.5 text-center border-b-2 border-b-emerald-400/30">
-              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1">میانگین هر سلول <button type="button" class="info-btn" onclick="showInfo('cellVolt')">i</button></div>
+              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="cellVolt">میانگین هر سلول</span> <button type="button" class="info-btn" onclick="showInfo('cellVolt')">i</button></div>
               <div id="cellVoltVal" dir="ltr" class="text-sm sm:text-base font-extrabold tabular text-emerald-300 mt-1">-- V</div>
             </div>
             <div class="md-subcard px-3 py-2.5 text-center border-b-2 border-b-purple-400/30">
-              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1">توان داخلی پک <button type="button" class="info-btn" onclick="showInfo('packWatt')">i</button></div>
+              <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="packWatt">توان داخلی پک</span> <button type="button" class="info-btn" onclick="showInfo('packWatt')">i</button></div>
               <div id="packWattVal" dir="ltr" class="text-sm sm:text-base font-extrabold tabular text-sky-300 mt-1">-- W</div>
             </div>
           </div>
@@ -427,19 +447,19 @@
             <div>
               <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shadow-[0_0_8px_#38bdf8]"></span>
-                دیاگرام زنده جریان انرژی و تحلیل لحظه‌ای
+                <span data-i18n="powerFlowTitle">دیاگرام زنده جریان انرژی و تحلیل لحظه‌ای</span>
                 <button type="button" class="info-btn" onclick="showInfo('powerFlow')">i</button>
               </h2>
-              <p class="text-[11px] text-slate-400 mt-0.5">مسیر زنده ورودی‌ها (AC / خورشیدی)، هسته مبدل انرژی، خروجی‌ها و سلامت BMS</p>
+              <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="powerFlowSub">مسیر زنده ورودی‌ها (AC / خورشیدی)، هسته مبدل انرژی، خروجی‌ها و سلامت BMS</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-[11px] font-bold text-emerald-300">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                ورودی: <span id="hdrTotalInW" dir="ltr" class="tabular">0 W</span>
+                <span data-i18n="hdrIn">ورودی:</span> <span id="hdrTotalInW" dir="ltr" class="tabular">0 W</span>
               </span>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-[11px] font-bold text-sky-300">
                 <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                خروجی: <span id="hdrTotalOutW" dir="ltr" class="tabular">0 W</span>
+                <span data-i18n="hdrOut">خروجی:</span> <span id="hdrTotalOutW" dir="ltr" class="tabular">0 W</span>
               </span>
               <span id="lastUpdateText" class="text-[11px] px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/70 text-slate-300 tabular">--</span>
             </div>
@@ -448,44 +468,44 @@
           <!-- Responsive Branched Flow Stage -->
           <div class="relative flex-1 flex flex-col justify-center">
             <div class="flow-stage">
-              <!-- INPUTS COLUMN (Right in RTL, Top on Mobile) -->
+              <!-- INPUTS COLUMN (Right in RTL, Left in LTR, Top on Mobile) -->
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
-                <div id="cardAcIn" class="md-subcard p-3.5 sm:p-4 border-r-2 border-r-emerald-400/40 relative overflow-hidden">
+                <div id="cardAcIn" class="md-subcard p-3.5 sm:p-4 edge-start-emerald relative overflow-hidden">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                       <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
                       </div>
                       <div class="min-w-0">
-                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate">برق شهر (AC) <button type="button" class="info-btn" onclick="showInfo('acIn')">i</button></div>
-                        <div id="acInStatus" class="text-[10px] text-slate-400">آماده اتصال</div>
+                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate"><span data-i18n="gridAc">برق شهر (AC)</span> <button type="button" class="info-btn" onclick="showInfo('acIn')">i</button></div>
+                        <div id="acInStatus" class="text-[10px] text-slate-400" data-i18n="readyConnect">آماده اتصال</div>
                       </div>
                     </div>
                     <span id="acInW" dir="ltr" class="text-lg sm:text-xl font-black tabular text-emerald-400 shrink-0">0 W</span>
                   </div>
-                  <div id="acInSub" dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 tabular text-right">-- V · -- A · -- Hz</div>
+                  <div id="acInSub" dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 tabular bidi-start">-- V · -- A · -- Hz</div>
                 </div>
 
-                <div id="cardDcIn" class="md-subcard p-3.5 sm:p-4 border-r-2 border-r-amber-400/40 relative overflow-hidden">
+                <div id="cardDcIn" class="md-subcard p-3.5 sm:p-4 edge-start-amber relative overflow-hidden">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                       <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                       </div>
                       <div class="min-w-0">
-                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate">خورشیدی / DC <button type="button" class="info-btn" onclick="showInfo('dcIn')">i</button></div>
-                        <div id="dcInStatus" class="text-[10px] text-slate-400">حداکثر ۵۰۰ وات</div>
+                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate"><span data-i18n="solarDc">خورشیدی / DC</span> <button type="button" class="info-btn" onclick="showInfo('dcIn')">i</button></div>
+                        <div id="dcInStatus" class="text-[10px] text-slate-400" data-i18n="max500w">حداکثر ۵۰۰ وات</div>
                       </div>
                     </div>
                     <span id="dcInW" dir="ltr" class="text-lg sm:text-xl font-black tabular text-amber-400 shrink-0">0 W</span>
                   </div>
-                  <div id="dcInSub" dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 tabular text-right">-- V · -- A</div>
+                  <div id="dcInSub" dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 tabular bidi-start">-- V · -- A</div>
                 </div>
               </div>
 
-              <!-- DESKTOP SVG CONDUIT: INPUTS -> HUB (Right-to-Left flow in RTL) -->
+              <!-- DESKTOP SVG CONDUIT: INPUTS -> HUB (Mirrored automatically in LTR) -->
               <div class="hidden md:flex items-center justify-center h-44">
-                <svg viewBox="0 0 100 176" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <svg viewBox="0 0 100 176" preserveAspectRatio="none" class="w-full h-full overflow-visible rtl-flip-svg">
                   <!-- Passive circuit traces -->
                   <path d="M 98 42 C 56 42, 46 88, 2 88" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
                   <path d="M 98 134 C 56 134, 46 88, 2 88" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
@@ -510,7 +530,7 @@
               <div class="md:hidden flex items-center justify-center py-0.5">
                 <div id="mobFlowIn" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/60 text-[10px] font-bold text-slate-400">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-                  <span id="mobFlowInTxt">ورودی غیرفعال</span>
+                  <span id="mobFlowInTxt" data-i18n="inIdle">ورودی غیرفعال</span>
                 </div>
               </div>
 
@@ -521,24 +541,24 @@
                 </div>
 
                 <div>
-                  <div class="text-[10px] font-bold text-slate-400 tracking-wide">برآیند توان باتری</div>
+                  <div class="text-[10px] font-bold text-slate-400 tracking-wide" data-i18n="netBatteryPower">برآیند توان باتری</div>
                   <div id="hubNetW" dir="ltr" class="text-2xl sm:text-[26px] leading-tight font-black tabular mt-0.5 text-slate-100">0 W</div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-700/50 text-[10px]">
                   <div class="rounded-lg bg-slate-900/70 py-1 px-1.5">
-                    <div class="text-slate-400">جمع ورودی</div>
+                    <div class="text-slate-400" data-i18n="totalInputLbl">جمع ورودی</div>
                     <div id="hubInSum" dir="ltr" class="font-extrabold text-emerald-300 tabular mt-0.5">0 W</div>
                   </div>
                   <div class="rounded-lg bg-slate-900/70 py-1 px-1.5">
-                    <div class="text-slate-400">جمع خروجی</div>
+                    <div class="text-slate-400" data-i18n="totalOutputLbl">جمع خروجی</div>
                     <div id="hubOutSum" dir="ltr" class="font-extrabold text-sky-300 tabular mt-0.5">0 W</div>
                   </div>
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex items-center justify-between text-[10px] font-bold">
-                    <span class="text-slate-400">بار اینورتر</span>
+                    <span class="text-slate-400" data-i18n="invLoadLbl">بار اینورتر</span>
                     <span id="invLoadTxt" dir="ltr" class="text-sky-300 tabular">0%</span>
                   </div>
                   <div class="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden p-[1px] border border-slate-700/60">
@@ -551,13 +571,13 @@
               <div class="md:hidden flex items-center justify-center py-0.5">
                 <div id="mobFlowOut" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/60 text-[10px] font-bold text-slate-400">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-                  <span id="mobFlowOutTxt">خروجی غیرفعال</span>
+                  <span id="mobFlowOutTxt" data-i18n="outIdle">خروجی غیرفعال</span>
                 </div>
               </div>
 
-              <!-- DESKTOP SVG CONDUIT: HUB -> OUTPUTS (Right-to-Left flow in RTL) -->
+              <!-- DESKTOP SVG CONDUIT: HUB -> OUTPUTS (Mirrored automatically in LTR) -->
               <div class="hidden md:flex items-center justify-center h-44">
-                <svg viewBox="0 0 100 176" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                <svg viewBox="0 0 100 176" preserveAspectRatio="none" class="w-full h-full overflow-visible rtl-flip-svg">
                   <!-- Passive circuit traces -->
                   <path d="M 98 88 C 54 88, 44 42, 2 42" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
                   <path d="M 98 88 C 54 88, 44 134, 2 134" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
@@ -579,38 +599,38 @@
                 </svg>
               </div>
 
-              <!-- OUTPUTS COLUMN (Left in RTL, Bottom on Mobile) -->
+              <!-- OUTPUTS COLUMN (Left in RTL, Right in LTR, Bottom on Mobile) -->
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
-                <div id="cardAcOut" class="md-subcard p-3.5 sm:p-4 border-l-2 border-l-sky-400/40 relative overflow-hidden">
+                <div id="cardAcOut" class="md-subcard p-3.5 sm:p-4 edge-end-sky relative overflow-hidden">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                       <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 5-7 3 14 5 14 3-14 5-14 5 7 5 7"/></svg>
                       </div>
                       <div class="min-w-0">
-                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate">خروجی AC (اینورتر) <button type="button" class="info-btn" onclick="showInfo('acOut')">i</button></div>
-                        <div id="acOutStatus" class="text-[10px] text-slate-400">۲۲۰ ولت سینوس خالص</div>
+                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate"><span data-i18n="acOutTitle">خروجی AC (اینورتر)</span> <button type="button" class="info-btn" onclick="showInfo('acOut')">i</button></div>
+                        <div id="acOutStatus" class="text-[10px] text-slate-400" data-i18n="pureSine220">۲۲۰ ولت سینوس خالص</div>
                       </div>
                     </div>
                     <span id="acOutW" dir="ltr" class="text-lg sm:text-xl font-black tabular text-sky-400 shrink-0">0 W</span>
                   </div>
-                  <div id="acOutSub" dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 tabular text-right">-- V · -- Hz · -- A</div>
+                  <div id="acOutSub" dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 tabular bidi-start">-- V · -- Hz · -- A</div>
                 </div>
 
-                <div id="cardDcOut" class="md-subcard p-3.5 sm:p-4 border-l-2 border-l-purple-400/40 relative overflow-hidden">
+                <div id="cardDcOut" class="md-subcard p-3.5 sm:p-4 edge-end-purple relative overflow-hidden">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                       <div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-400/30 text-purple-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="1"/><path d="M4 20 19 5"/><path d="m21 3-3 1 2 2 1-3Z"/><path d="M10 7v4l4 4h4"/><circle cx="19" cy="15" r="1"/></svg>
                       </div>
                       <div class="min-w-0">
-                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate">خروجی DC / USB <button type="button" class="info-btn" onclick="showInfo('dcOut')">i</button></div>
-                        <div id="dcOutStatus" class="text-[10px] text-slate-400">پورت‌های مستقیم و PD</div>
+                        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5 truncate"><span data-i18n="dcOutTitle">خروجی DC / USB</span> <button type="button" class="info-btn" onclick="showInfo('dcOut')">i</button></div>
+                        <div id="dcOutStatus" class="text-[10px] text-slate-400" data-i18n="directPd">پورت‌های مستقیم و PD</div>
                       </div>
                     </div>
                     <span id="dcOutW" dir="ltr" class="text-lg sm:text-xl font-black tabular text-purple-400 shrink-0">0 W</span>
                   </div>
-                  <div dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 text-right">USB-C 100W · USB-A · 12V / 10A</div>
+                  <div dir="ltr" class="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-700/40 bidi-start">USB-C 100W · USB-A · 12V / 10A</div>
                 </div>
               </div>
             </div>
@@ -619,47 +639,47 @@
           <!-- Load Split & Energy Balance Bar -->
           <div class="relative md-subcard px-3.5 py-2.5 space-y-2">
             <div class="flex items-center justify-between text-[11px] font-bold flex-wrap gap-2">
-              <span class="text-slate-300">سهم توزیع بار خروجی (AC در برابر DC)</span>
-              <span id="distSummaryTxt" class="text-slate-400 tabular">بدون مصرف فعال</span>
+              <span class="text-slate-300" data-i18n="loadSplitTitle">سهم توزیع بار خروجی (AC در برابر DC)</span>
+              <span id="distSummaryTxt" class="text-slate-400 tabular" data-i18n="noActiveLoad">بدون مصرف فعال</span>
             </div>
             <div class="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden flex">
               <div id="distAcBar" class="h-full bg-gradient-to-r from-sky-400 to-cyan-300 transition-all duration-500" style="width: 0%"></div>
               <div id="distDcBar" class="h-full bg-gradient-to-r from-purple-400 to-fuchsia-400 transition-all duration-500" style="width: 0%"></div>
             </div>
             <div class="flex items-center justify-between text-[10px] font-bold">
-              <span class="text-sky-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>اینورتر AC: <span id="distAcPct" dir="ltr" class="tabular">0%</span></span>
-              <span class="text-purple-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-400"></span>پورت‌های DC / USB: <span id="distDcPct" dir="ltr" class="tabular">0%</span></span>
+              <span class="text-sky-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span data-i18n="acInvColon">اینورتر AC:</span> <span id="distAcPct" dir="ltr" class="tabular">0%</span></span>
+              <span class="text-purple-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-400"></span><span data-i18n="dcUsbColon">پورت‌های DC / USB:</span> <span id="distDcPct" dir="ltr" class="tabular">0%</span></span>
             </div>
           </div>
 
           <!-- Upgraded 6-Card Engineering Telemetry Strip -->
           <div class="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
             <div class="md-subcard p-3 text-center border-t-2 border-t-amber-400/35">
-              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1">تعداد سایکل <button type="button" class="info-btn" onclick="showInfo('cycles')">i</button></div>
+              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="cyclesLbl">تعداد سایکل</span> <button type="button" class="info-btn" onclick="showInfo('cycles')">i</button></div>
               <div id="cycleVal" class="text-xs sm:text-sm font-extrabold tabular text-amber-300 mt-1">--</div>
             </div>
             <div class="md-subcard p-3 text-center border-t-2 border-t-emerald-400/35">
-              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1">سلامت باتری (SoH) <button type="button" class="info-btn" onclick="showInfo('soh')">i</button></div>
+              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="sohLbl">سلامت باتری (SoH)</span> <button type="button" class="info-btn" onclick="showInfo('soh')">i</button></div>
               <div id="sohVal" dir="ltr" class="text-xs sm:text-sm font-extrabold tabular text-emerald-300 mt-1">--%</div>
               <div class="w-full h-1 rounded-full bg-slate-800 mt-1.5 overflow-hidden"><div id="sohBar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div></div>
             </div>
             <div class="md-subcard p-3 text-center border-t-2 border-t-sky-400/35">
-              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1">مجموع انرژی <button type="button" class="info-btn" onclick="showInfo('totalKwh')">i</button></div>
+              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="totalKwhLbl">مجموع انرژی</span> <button type="button" class="info-btn" onclick="showInfo('totalKwh')">i</button></div>
               <div id="totalKwhVal" dir="ltr" class="text-xs sm:text-sm font-extrabold tabular text-sky-300 mt-1">-- kWh</div>
             </div>
             <div class="md-subcard p-3 text-center border-t-2 border-t-rose-400/35">
-              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1">دمای باتری (NTC1) <button type="button" class="info-btn" onclick="showInfo('temps')">i</button></div>
+              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="tempNtc1">دمای باتری (NTC1)</span> <button type="button" class="info-btn" onclick="showInfo('temps')">i</button></div>
               <div id="tempAmbVal" dir="ltr" class="text-xs sm:text-sm font-extrabold tabular text-rose-300 mt-1">--</div>
             </div>
             <div class="md-subcard p-3 text-center border-t-2 border-t-rose-400/35">
-              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1">دمای باتری (NTC2) <button type="button" class="info-btn" onclick="showInfo('temps')">i</button></div>
+              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="tempNtc2">دمای باتری (NTC2)</span> <button type="button" class="info-btn" onclick="showInfo('temps')">i</button></div>
               <div id="tempInvVal" dir="ltr" class="text-xs sm:text-sm font-extrabold tabular text-rose-300 mt-1">--</div>
             </div>
             <div id="alarmCard" class="md-subcard p-3 text-center border-t-2 border-t-emerald-400/35">
-              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1">هشدارهای BMS <button type="button" class="info-btn" onclick="showInfo('alarms')">i</button></div>
+              <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1"><span data-i18n="bmsAlarmsLbl">هشدارهای BMS</span> <button type="button" class="info-btn" onclick="showInfo('alarms')">i</button></div>
               <div class="flex items-center justify-center gap-1.5 mt-1">
                 <span id="alarmDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                <span id="alarmBadge" class="text-xs font-extrabold text-emerald-400">سالم</span>
+                <span id="alarmBadge" class="text-xs font-extrabold text-emerald-400" data-i18n="healthyShort">سالم</span>
               </div>
             </div>
           </div>
@@ -673,10 +693,10 @@
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-            ولتاژ و توازن تک‌تک ۱۰ سلول باتری LiFePO4
+            <span data-i18n="cells10Title">ولتاژ و توازن تک‌تک ۱۰ سلول باتری LiFePO4</span>
             <button type="button" class="info-btn" onclick="showInfo('cellBalance')">i</button>
           </h2>
-          <span id="cellDeltaBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold tabular">اختلاف سلول‌ها: -- mV</span>
+          <span id="cellDeltaBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold tabular" data-i18n="deltaInit">اختلاف سلول‌ها: -- mV</span>
         </div>
         <div id="cellGrid" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5"></div>
       </section>
@@ -686,42 +706,42 @@
         <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
           <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            مدیریت خروجی‌ها و توان مصرفی AC70P
+            <span data-i18n="controlsSecTitle">مدیریت خروجی‌ها و توان مصرفی AC70P</span>
           </h2>
-          <span class="text-xs text-slate-400">کنترل پورت‌های AC/DC، سرعت شارژ و تنظیمات بهینه‌سازی مصرف</span>
+          <span class="text-xs text-slate-400" data-i18n="controlsSecSub">کنترل پورت‌های AC/DC، سرعت شارژ و تنظیمات بهینه‌سازی مصرف</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="md-subcard p-4 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">خروجی برق AC <button type="button" class="info-btn" onclick="showInfo('ctrlAc')">i</button></div>
-              <div class="text-xs text-slate-400 mt-0.5">اینورتر ۲۳۰V (پیوسته ۱۰۰۰W)</div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="ctrlAcTitle">خروجی برق AC</span> <button type="button" class="info-btn" onclick="showInfo('ctrlAc')">i</button></div>
+              <div class="text-xs text-slate-400 mt-0.5" data-i18n="ctrlAcSub">اینورتر ۲۳۰V (پیوسته ۱۰۰۰W)</div>
             </div>
             <button id="swAc" type="button" class="md-switch" onclick="sendControl('ac', !state.controls.acOutputOn)"></button>
           </div>
 
           <div class="md-subcard p-4 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">خروجی DC / USB <button type="button" class="info-btn" onclick="showInfo('ctrlDc')">i</button></div>
-              <div class="text-xs text-slate-400 mt-0.5">پورت‌های USB-C، USB-A و ۱۲V</div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="ctrlDcTitle">خروجی DC / USB</span> <button type="button" class="info-btn" onclick="showInfo('ctrlDc')">i</button></div>
+              <div class="text-xs text-slate-400 mt-0.5" data-i18n="ctrlDcSub">پورت‌های USB-C، USB-A و ۱۲V</div>
             </div>
             <button id="swDc" type="button" class="md-switch" onclick="sendControl('dc', !state.controls.dcOutputOn)"></button>
           </div>
 
           <div class="md-subcard p-4 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">Power Lifting <button type="button" class="info-btn" onclick="showInfo('ctrlLift')">i</button></div>
-              <div class="text-xs text-slate-400 mt-0.5">راه‌اندازی بارهای مقاومتی تا ۲۰۰۰W</div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="ctrlLiftTitle">Power Lifting</span> <button type="button" class="info-btn" onclick="showInfo('ctrlLift')">i</button></div>
+              <div class="text-xs text-slate-400 mt-0.5" data-i18n="ctrlLiftSub">راه‌اندازی بارهای مقاومتی تا ۲۰۰۰W</div>
             </div>
             <button id="swLift" type="button" class="md-switch" onclick="sendControl('power_lifting', !state.controls.powerLiftingOn)"></button>
           </div>
 
           <div class="md-subcard p-4 flex flex-col justify-between gap-2">
-            <div class="text-sm font-bold flex items-center gap-1.5">حالت سرعت شارژ AC <button type="button" class="info-btn" onclick="showInfo('ctrlCharge')">i</button></div>
+            <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="chgSpeedTitle">حالت سرعت شارژ AC</span> <button type="button" class="info-btn" onclick="showInfo('ctrlCharge')">i</button></div>
             <div class="grid grid-cols-3 gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-700/60">
-              <button id="chg0" onclick="sendControl('charging_mode', 0)" class="py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">استاندارد</button>
-              <button id="chg1" onclick="sendControl('charging_mode', 1)" class="py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">بی‌صدا</button>
-              <button id="chg2" onclick="sendControl('charging_mode', 2)" class="py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">توربو</button>
+              <button id="chg0" onclick="sendControl('charging_mode', 0)" data-i18n="chgStd" class="py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">استاندارد</button>
+              <button id="chg1" onclick="sendControl('charging_mode', 1)" data-i18n="chgSilent" class="py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">بی‌صدا</button>
+              <button id="chg2" onclick="sendControl('charging_mode', 2)" data-i18n="chgTurbo" class="py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">توربو</button>
             </div>
           </div>
         </div>
@@ -729,7 +749,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
           <div class="md-subcard p-4 flex items-center justify-between gap-3 flex-wrap">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">صرفه‌جویی AC ECO <button type="button" class="info-btn" onclick="showInfo('ctrlEcoAc')">i</button></div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="acEcoTitle">صرفه‌جویی AC ECO</span> <button type="button" class="info-btn" onclick="showInfo('ctrlEcoAc')">i</button></div>
               <div id="acEcoInfo" class="text-xs text-slate-400 mt-0.5 tabular">خاموشی در بار زیر -- وات</div>
             </div>
             <div class="flex items-center gap-2.5">
@@ -742,7 +762,7 @@
 
           <div class="md-subcard p-4 flex items-center justify-between gap-3 flex-wrap">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">صرفه‌جویی DC ECO <button type="button" class="info-btn" onclick="showInfo('ctrlEcoDc')">i</button></div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="dcEcoTitle">صرفه‌جویی DC ECO</span> <button type="button" class="info-btn" onclick="showInfo('ctrlEcoDc')">i</button></div>
               <div id="dcEcoInfo" class="text-xs text-slate-400 mt-0.5 tabular">خاموشی در بار زیر -- وات</div>
             </div>
             <div class="flex items-center gap-2.5">
@@ -755,8 +775,8 @@
 
           <div class="md-subcard p-4 flex items-center justify-between gap-3 flex-wrap">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">تایمر صفحه نمایش LCD <button type="button" class="info-btn" onclick="showInfo('ctrlDisp')">i</button></div>
-              <div class="text-xs text-slate-400 mt-0.5">مدت روشن ماندن نمایشگر بدنه</div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="lcdTimerTitle">تایمر صفحه نمایش LCD</span> <button type="button" class="info-btn" onclick="showInfo('ctrlDisp')">i</button></div>
+              <div class="text-xs text-slate-400 mt-0.5" data-i18n="lcdTimerSub">مدت روشن ماندن نمایشگر بدنه</div>
             </div>
             <select id="dispTimeout" onchange="sendControl('display_timeout', Number(this.value))" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold">
               <option value="2">۳۰ ثانیه</option>
@@ -774,9 +794,9 @@
           <div>
             <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-amber-300">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              تنظیمات پیشرفته حفاظت باتری و شبکه
+              <span data-i18n="secAdvTitle">تنظیمات پیشرفته حفاظت باتری و شبکه</span>
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">بهینه‌سازی پایداری برق شهر، سازگاری با ژنراتور و مدیریت هوشمند عمر سلول‌های LiFePO4</p>
+            <p class="text-xs text-slate-400 mt-0.5" data-i18n="secAdvSub">بهینه‌سازی پایداری برق شهر، سازگاری با ژنراتور و مدیریت هوشمند عمر سلول‌های LiFePO4</p>
           </div>
           <span id="socProtectModeBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold tabular">محدوده فعال: ۰٪ – ۱۰۰٪</span>
         </div>
@@ -784,16 +804,16 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="md-subcard p-4 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">تقویت پایداری شبکه (Grid Self-Adaptation) <button type="button" class="info-btn" onclick="showInfo('hidGrid')">i</button></div>
-              <div class="text-xs text-slate-400 mt-0.5">تثبیت شارژ هنگام نوسان ولتاژ یا افت فرکانس برق شهر</div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="gridEnhTitle">تقویت پایداری شبکه (Grid Self-Adaptation)</span> <button type="button" class="info-btn" onclick="showInfo('hidGrid')">i</button></div>
+              <div class="text-xs text-slate-400 mt-0.5" data-i18n="gridEnhSub">تثبیت شارژ هنگام نوسان ولتاژ یا افت فرکانس برق شهر</div>
             </div>
             <button id="swGridEnh" type="button" class="md-switch" onclick="sendControl('grid_enhancement', !state.controls.gridEnhancementOn)"></button>
           </div>
 
           <div class="md-subcard p-4 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-bold flex items-center gap-1.5">حالت ژنراتور (Generator Mode) <button type="button" class="info-btn" onclick="showInfo('hidGen')">i</button></div>
-              <div class="text-xs text-slate-400 mt-0.5">سازگاری ورودی AC با موتور برق و منابع ولتاژ ناپایدار</div>
+              <div class="text-sm font-bold flex items-center gap-1.5"><span data-i18n="genModeTitle">حالت ژنراتور (Generator Mode)</span> <button type="button" class="info-btn" onclick="showInfo('hidGen')">i</button></div>
+              <div class="text-xs text-slate-400 mt-0.5" data-i18n="genModeSub">سازگاری ورودی AC با موتور برق و منابع ولتاژ ناپایدار</div>
             </div>
             <button id="swGenMode" type="button" class="md-switch" onclick="sendControl('generator_mode', !state.controls.generatorModeOn)"></button>
           </div>
@@ -807,8 +827,8 @@
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg>
               </div>
               <div>
-                <div class="text-sm font-extrabold flex items-center gap-1.5">محدوده حفاظت شارژ باتری (SoC Protection) <button type="button" class="info-btn" onclick="showInfo('hidSocRange')">i</button></div>
-                <div class="text-[11px] text-slate-400 mt-0.5">تعیین کف دشارژ و سقف شارژ برای افزایش طول عمر باتری در استفاده دائمی</div>
+                <div class="text-sm font-extrabold flex items-center gap-1.5"><span data-i18n="socProtTitle">محدوده حفاظت شارژ باتری (SoC Protection)</span> <button type="button" class="info-btn" onclick="showInfo('hidSocRange')">i</button></div>
+                <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="socProtSub">تعیین کف دشارژ و سقف شارژ برای افزایش طول عمر باتری در استفاده دائمی</div>
               </div>
             </div>
             <div class="flex items-center gap-2 text-xs font-extrabold" dir="ltr">
@@ -832,7 +852,7 @@
             <div dir="ltr" class="flex items-center justify-between text-[10px] font-bold text-slate-400 tabular px-0.5">
               <span>0%</span>
               <span>20%</span>
-              <span id="socCurrentTxt" class="text-sky-300">شارژ فعلی: --%</span>
+              <span id="socCurrentTxt" class="text-sky-300">--%</span>
               <span>80%</span>
               <span>100%</span>
             </div>
@@ -842,7 +862,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="rounded-2xl bg-slate-900/65 border border-slate-800/80 p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-bold text-rose-300">کف حفاظت دشارژ (توقف مصرف)</span>
+                <span class="font-bold text-rose-300" data-i18n="socFloorTitle">کف حفاظت دشارژ (توقف مصرف)</span>
                 <div class="flex items-center gap-1.5" dir="ltr">
                   <button type="button" onclick="stepSoc('min', -5)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 font-black cursor-pointer">-</button>
                   <input id="socMinIn" type="number" min="0" max="50" value="0" oninput="syncSocFromInput('min')" class="w-14 bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-center tabular font-extrabold text-rose-300 text-xs" />
@@ -850,12 +870,12 @@
                 </div>
               </div>
               <input id="socMinRange" dir="ltr" type="range" min="0" max="50" step="1" value="0" oninput="syncSocFromRange('min')" class="soc-slider is-min" />
-              <div class="text-[10px] text-slate-400">با رسیدن باتری به این درصد، خروجی برای حفظ ذخیره اضطراری قطع می‌شود.</div>
+              <div class="text-[10px] text-slate-400" data-i18n="socFloorSub">با رسیدن باتری به این درصد، خروجی برای حفظ ذخیره اضطراری قطع می‌شود.</div>
             </div>
 
             <div class="rounded-2xl bg-slate-900/65 border border-slate-800/80 p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-bold text-emerald-300">سقف حفاظت شارژ (توقف شارژ)</span>
+                <span class="font-bold text-emerald-300" data-i18n="socCeilTitle">سقف حفاظت شارژ (توقف شارژ)</span>
                 <div class="flex items-center gap-1.5" dir="ltr">
                   <button type="button" onclick="stepSoc('max', -5)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 font-black cursor-pointer">-</button>
                   <input id="socMaxIn" type="number" min="50" max="100" value="100" oninput="syncSocFromInput('max')" class="w-14 bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1 text-center tabular font-extrabold text-emerald-300 text-xs" />
@@ -863,52 +883,52 @@
                 </div>
               </div>
               <input id="socMaxRange" dir="ltr" type="range" min="50" max="100" step="1" value="100" oninput="syncSocFromRange('max')" class="soc-slider is-max" />
-              <div class="text-[10px] text-slate-400">محدود کردن شارژ روی ۸۰–۹۰٪ در حالت برق دائمی (UPS)، استهلاک سلول‌ها را کم می‌کند.</div>
+              <div class="text-[10px] text-slate-400" data-i18n="socCeilSub">محدود کردن شارژ روی ۸۰–۹۰٪ در حالت برق دائمی (UPS)، استهلاک سلول‌ها را کم می‌کند.</div>
             </div>
           </div>
 
           <!-- Presets & Apply Action -->
           <div class="flex items-center justify-between flex-wrap gap-2.5 pt-1">
             <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-bold">
-              <span class="text-slate-400 ml-1">حالت‌های آماده:</span>
-              <button id="presetSocDefault" type="button" onclick="resetSocDefault()" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 transition cursor-pointer">↺ حالت پیش‌فرض (۰–۱۰۰٪)</button>
-              <button id="presetSocEco" type="button" onclick="setSocPreset(20, 80, true)" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-emerald-500/20 hover:text-emerald-300 border border-slate-700/80 transition cursor-pointer">🛡️ عمر حداکثری (۲۰–۸۰٪)</button>
-              <button id="presetSocUps" type="button" onclick="setSocPreset(10, 90, true)" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/80 transition cursor-pointer">🏠 استاندارد UPS (۱۰–۹۰٪)</button>
-              <button id="presetSocReserve" type="button" onclick="setSocPreset(30, 100, true)" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 hover:text-amber-300 border border-slate-700/80 transition cursor-pointer">⚡ ذخیره اضطراری (۳۰–۱۰۰٪)</button>
+              <span class="text-slate-400" data-i18n="presetsLbl">حالت‌های آماده:</span>
+              <button id="presetSocDefault" type="button" onclick="resetSocDefault()" data-i18n="presetDefault" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 transition cursor-pointer">↺ حالت پیش‌فرض (۰–۱۰۰٪)</button>
+              <button id="presetSocEco" type="button" onclick="setSocPreset(20, 80, true)" data-i18n="presetMaxLife" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-emerald-500/20 hover:text-emerald-300 border border-slate-700/80 transition cursor-pointer">🛡️ عمر حداکثری (۲۰–۸۰٪)</button>
+              <button id="presetSocUps" type="button" onclick="setSocPreset(10, 90, true)" data-i18n="presetUps" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/80 transition cursor-pointer">🏠 استاندارد UPS (۱۰–۹۰٪)</button>
+              <button id="presetSocReserve" type="button" onclick="setSocPreset(30, 100, true)" data-i18n="presetReserve" class="soc-preset px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 hover:text-amber-300 border border-slate-700/80 transition cursor-pointer">⚡ ذخیره اضطراری (۳۰–۱۰۰٪)</button>
             </div>
-            <button type="button" onclick="applySocProtection()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 shadow-lg shadow-emerald-500/15 hover:brightness-110 active:scale-[0.98] transition cursor-pointer">اعمال محدوده حفاظت</button>
+            <button type="button" onclick="applySocProtection()" data-i18n="applySocBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 shadow-lg shadow-emerald-500/15 hover:brightness-110 active:scale-[0.98] transition cursor-pointer">اعمال محدوده حفاظت</button>
           </div>
         </div>
 
-        <details class="md-subcard p-4">
-          <summary class="cursor-pointer font-bold text-xs sm:text-sm flex items-center justify-between gap-2 select-none">
-            <span class="flex items-center gap-2">
-              مشاهده و عیب‌یابی رجیسترهای سیستم (بخش تخصصی)
-              <button type="button" class="info-btn" onclick="event.preventDefault(); showInfo('hidRawTable')">i</button>
-            </span>
-            <span class="flex items-center gap-2">
-              <span id="regCountBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30 font-bold tabular">0 رجیستر فعال</span>
-              <span class="text-xs text-sky-400">باز / بسته</span>
-            </span>
-          </summary>
+        <div class="md-subcard p-4">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="$('regInspectorPanel').classList.toggle('hidden')" class="flex-1 flex items-center justify-between gap-2 text-start font-bold text-xs sm:text-sm select-none cursor-pointer">
+              <span data-i18n="regInspectorTitle">مشاهده و عیب‌یابی رجیسترهای سیستم (بخش تخصصی)</span>
+              <span class="flex items-center gap-2 shrink-0">
+                <span id="regCountBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30 font-bold tabular">0</span>
+                <span class="text-xs text-sky-400" data-i18n="toggleExpand">باز / بسته</span>
+              </span>
+            </button>
+            <button type="button" class="info-btn" onclick="showInfo('hidRawTable')">i</button>
+          </div>
 
-          <div class="mt-4 space-y-3">
+          <div id="regInspectorPanel" class="hidden mt-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <input id="regFilter" oninput="renderHiddenRegisters()" type="text" placeholder="جستجو بر اساس شماره رجیستر یا نام (مثلاً 2020 یا ECO)..." class="flex-1 min-w-[220px] bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2 text-xs" />
+              <input id="regFilter" oninput="renderHiddenRegisters()" type="text" data-i18n-ph="regFilterPh" placeholder="جستجو بر اساس شماره رجیستر یا نام (مثلاً 2020 یا ECO)..." class="flex-1 min-w-[220px] bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2 text-xs" />
               <div class="flex items-center gap-2 text-xs">
-                <input id="rawRegAddr" type="number" min="2000" max="65535" placeholder="رجیستر (>=2000)" class="w-32 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 tabular" />
-                <input id="rawRegVal" type="number" min="0" max="65535" placeholder="مقدار" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 tabular" />
-                <button onclick="sendRawRegister()" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition cursor-pointer">ارسال دستی</button>
+                <input id="rawRegAddr" type="number" min="2000" max="65535" data-i18n-ph="regAddrPh" placeholder="رجیستر (>=2000)" class="w-32 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 tabular" />
+                <input id="rawRegVal" type="number" min="0" max="65535" data-i18n-ph="regValPh" placeholder="مقدار" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 tabular" />
+                <button onclick="sendRawRegister()" data-i18n="sendManualBtn" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition cursor-pointer">ارسال دستی</button>
               </div>
             </div>
             <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-slate-800">
-              <table class="w-full text-right text-xs">
+              <table class="w-full text-start text-xs">
                 <thead class="bg-slate-900/90 text-slate-400 sticky top-0">
                   <tr>
-                    <th class="py-2.5 px-3">رجیستر</th>
-                    <th class="py-2.5 px-3">دسته</th>
-                    <th class="py-2.5 px-3">توضیح</th>
-                    <th class="py-2.5 px-3">مقدار عددی</th>
+                    <th class="py-2.5 px-3" data-i18n="colReg">رجیستر</th>
+                    <th class="py-2.5 px-3" data-i18n="colCat">دسته</th>
+                    <th class="py-2.5 px-3" data-i18n="colDesc">توضیح</th>
+                    <th class="py-2.5 px-3" data-i18n="colNumVal">مقدار عددی</th>
                     <th class="py-2.5 px-3">Hex</th>
                   </tr>
                 </thead>
@@ -916,7 +936,7 @@
               </table>
             </div>
           </div>
-        </details>
+        </div>
       </section>
 
       <!-- SECTION 4: Redesigned Sleek Area Charts + Power Mix Breakdown -->
@@ -927,35 +947,35 @@
             <div>
               <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                نمودار روان تاریخچه باتری و توان ورودی / خروجی
+                <span data-i18n="chartPowerTitle">نمودار روان تاریخچه باتری و توان ورودی / خروجی</span>
                 <button type="button" class="info-btn" onclick="showInfo('chartPower')">i</button>
               </h2>
-              <p id="chartRangeInfo" class="text-[11px] text-slate-400 mt-1 tabular">در حال بارگذاری بازه زمانی...</p>
+              <p id="chartRangeInfo" class="text-[11px] text-slate-400 mt-1 tabular">...</p>
             </div>
             <div class="flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800" id="rangeBtns">
-              <button onclick="setRange(1)" data-h="1" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-emerald-500/20 text-emerald-300">۱ ساعت</button>
-              <button onclick="setRange(4)" data-h="4" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-slate-400 hover:text-white">۴ ساعت</button>
-              <button onclick="setRange(24)" data-h="24" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-slate-400 hover:text-white">۲۴ ساعت</button>
-              <button onclick="setRange(168)" data-h="168" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-slate-400 hover:text-white">۷ روز</button>
+              <button onclick="setRange(1)" data-h="1" data-i18n="rng1hLong" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-emerald-500/20 text-emerald-300">۱ ساعت</button>
+              <button onclick="setRange(4)" data-h="4" data-i18n="rng4hLong" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-slate-400 hover:text-white">۴ ساعت</button>
+              <button onclick="setRange(24)" data-h="24" data-i18n="rng24hLong" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-slate-400 hover:text-white">۲۴ ساعت</button>
+              <button onclick="setRange(168)" data-h="168" data-i18n="rng7dLong" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer text-slate-400 hover:text-white">۷ روز</button>
             </div>
           </div>
 
           <!-- KPI Summary Pills above Chart -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
             <div class="md-subcard px-3 py-2 flex items-center justify-between">
-              <span class="text-slate-400">بازه باتری:</span>
+              <span class="text-slate-400" data-i18n="kpiSocRange">بازه باتری:</span>
               <span id="statSocRange" class="font-extrabold text-emerald-300 tabular">--</span>
             </div>
             <div class="md-subcard px-3 py-2 flex items-center justify-between">
-              <span class="text-slate-400">میانگین / پیک مصرف:</span>
+              <span class="text-slate-400" data-i18n="kpiOutRange">میانگین / پیک مصرف:</span>
               <span id="statOutRange" class="font-extrabold text-sky-300 tabular">--</span>
             </div>
             <div class="md-subcard px-3 py-2 flex items-center justify-between">
-              <span class="text-slate-400">میانگین / پیک ورودی:</span>
+              <span class="text-slate-400" data-i18n="kpiInRange">میانگین / پیک ورودی:</span>
               <span id="statInRange" class="font-extrabold text-amber-300 tabular">--</span>
             </div>
             <div class="md-subcard px-3 py-2 flex items-center justify-between">
-              <span class="text-slate-400">نوسان ولتاژ پک:</span>
+              <span class="text-slate-400" data-i18n="kpiVoltRange">نوسان ولتاژ پک:</span>
               <span id="statVoltRange" class="font-extrabold text-purple-300 tabular">--</span>
             </div>
           </div>
@@ -970,10 +990,10 @@
           <div class="lg:col-span-7 md-card p-5 sm:p-6 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
-                نمودار پایداری ولتاژ پک (V) و دمای باتری (°C)
+                <span data-i18n="chartVoltTitle">نمودار پایداری ولتاژ پک (V) و دمای باتری (°C)</span>
                 <button type="button" class="info-btn" onclick="showInfo('chartVolt')">i</button>
               </h2>
-              <span class="text-[11px] text-slate-400">سلول‌های ۱۰S: ۲۵.۶ تا ۳۶.۵ ولت · دمای ایمن: ۰ تا ۴۵°C</span>
+              <span class="text-[11px] text-slate-400" data-i18n="chartVoltSub">سلول‌های ۱۰S: ۲۵.۶ تا ۳۶.۵ ولت · دمای ایمن: ۰ تا ۴۵°C</span>
             </div>
             <div class="h-60 relative"><canvas id="voltChart"></canvas></div>
           </div>
@@ -981,17 +1001,17 @@
           <div class="lg:col-span-5 md-card p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div class="flex items-center justify-between">
               <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
-                تفکیک و سهم توان لحظه‌ای
+                <span data-i18n="chartMixTitle">تفکیک و سهم توان لحظه‌ای</span>
                 <button type="button" class="info-btn" onclick="showInfo('chartMix')">i</button>
               </h2>
-              <span id="mixTotalBadge" class="text-xs font-extrabold text-sky-300 tabular">کل: 0 W</span>
+              <span id="mixTotalBadge" class="text-xs font-extrabold text-sky-300 tabular">0 W</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
               <div class="sm:col-span-5 h-44 relative flex items-center justify-center">
                 <canvas id="mixChart"></canvas>
                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span class="text-[10px] text-slate-400">کل جابجایی</span>
+                  <span class="text-[10px] text-slate-400" data-i18n="totalFlowLbl">کل جابجایی</span>
                   <span id="mixCenterW" class="text-lg font-black tabular">0 W</span>
                 </div>
               </div>
@@ -1009,31 +1029,31 @@
           <div class="relative flex items-center justify-between flex-wrap gap-3">
             <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shadow-[0_0_8px_#2dd4bf]"></span>
-              شناسنامه سخت‌افزاری و معماری AC70P
+              <span data-i18n="hwSpecsTitle">شناسنامه سخت‌افزاری و معماری AC70P</span>
               <button type="button" class="info-btn" onclick="showInfo('specsCard')">i</button>
             </h2>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-              سخت‌افزار تأییدشده
+              <span data-i18n="verifiedHw">سخت‌افزار تأییدشده</span>
             </span>
           </div>
 
           <!-- Highlighted Architecture Strip -->
           <div class="relative grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="md-subcard p-3 text-center border-b-2 border-b-emerald-400/45">
-              <div class="text-[10px] text-slate-400">ظرفیت LiFePO4</div>
+              <div class="text-[10px] text-slate-400" data-i18n="archCap">ظرفیت LiFePO4</div>
               <div dir="ltr" class="text-sm font-black text-emerald-300 tabular mt-0.5">864 Wh</div>
             </div>
             <div class="md-subcard p-3 text-center border-b-2 border-b-sky-400/45">
-              <div class="text-[10px] text-slate-400">اینورتر پیوسته / پیک</div>
+              <div class="text-[10px] text-slate-400" data-i18n="archInv">اینورتر پیوسته / پیک</div>
               <div dir="ltr" class="text-sm font-black text-sky-300 tabular mt-0.5">1000 / 2000 W</div>
             </div>
             <div class="md-subcard p-3 text-center border-b-2 border-b-amber-400/45">
-              <div class="text-[10px] text-slate-400">ورودی خورشیدی MPPT</div>
+              <div class="text-[10px] text-slate-400" data-i18n="archSolar">ورودی خورشیدی MPPT</div>
               <div dir="ltr" class="text-sm font-black text-amber-300 tabular mt-0.5">Max 500 W</div>
             </div>
             <div class="md-subcard p-3 text-center border-b-2 border-b-purple-400/45">
-              <div class="text-[10px] text-slate-400">سرعت سوئیچ UPS</div>
+              <div class="text-[10px] text-slate-400" data-i18n="archUps">سرعت سوئیچ UPS</div>
               <div dir="ltr" class="text-sm font-black text-purple-300 tabular mt-0.5">&lt; 20 ms</div>
             </div>
           </div>
@@ -1045,8 +1065,8 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] text-slate-400">مدل دستگاه</div>
-                <div id="specModel" dir="ltr" class="font-extrabold text-sm mt-0.5 text-right truncate">AC70P</div>
+                <div class="text-[11px] text-slate-400" data-i18n="specModelLbl">مدل دستگاه</div>
+                <div id="specModel" dir="ltr" class="font-extrabold text-sm mt-0.5 bidi-start truncate">AC70P</div>
               </div>
             </div>
 
@@ -1055,8 +1075,8 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] text-slate-400">شماره سریال (SN)</div>
-                <div id="specSerial" dir="ltr" class="font-extrabold text-sm mt-0.5 tabular text-right truncate">--</div>
+                <div class="text-[11px] text-slate-400" data-i18n="specSnLbl">شماره سریال (SN)</div>
+                <div id="specSerial" dir="ltr" class="font-extrabold text-sm mt-0.5 tabular bidi-start truncate">--</div>
               </div>
             </div>
 
@@ -1065,8 +1085,8 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] text-slate-400">آدرس بلوتوث (MAC)</div>
-                <div id="specMac" dir="ltr" class="font-extrabold text-xs sm:text-sm mt-0.5 tabular text-right truncate">--</div>
+                <div class="text-[11px] text-slate-400" data-i18n="specMacLbl">آدرس بلوتوث (MAC)</div>
+                <div id="specMac" dir="ltr" class="font-extrabold text-xs sm:text-sm mt-0.5 tabular bidi-start truncate">--</div>
               </div>
             </div>
 
@@ -1075,8 +1095,8 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] text-slate-400">نسخه BMS / BCU</div>
-                <div id="specBms" dir="ltr" class="font-extrabold text-sm mt-0.5 tabular text-right truncate">--</div>
+                <div class="text-[11px] text-slate-400" data-i18n="specBmsLbl">نسخه BMS / BCU</div>
+                <div id="specBms" dir="ltr" class="font-extrabold text-sm mt-0.5 tabular bidi-start truncate">--</div>
               </div>
             </div>
 
@@ -1085,7 +1105,7 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] text-slate-400">ماژول‌های فرعی</div>
+                <div class="text-[11px] text-slate-400" data-i18n="specModLbl">ماژول‌های فرعی</div>
                 <div id="specSubVer" class="font-bold text-xs mt-1 tabular truncate">--</div>
               </div>
             </div>
@@ -1095,8 +1115,8 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 2h6"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="text-[11px] text-slate-400">شناسه پک داخلی</div>
-                <div id="specPackId" dir="ltr" class="font-bold text-xs mt-1 tabular text-right truncate">--</div>
+                <div class="text-[11px] text-slate-400" data-i18n="specPackLbl">شناسه پک داخلی</div>
+                <div id="specPackId" dir="ltr" class="font-bold text-xs mt-1 tabular bidi-start truncate">--</div>
               </div>
             </div>
           </div>
@@ -1110,16 +1130,16 @@
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
               </span>
               <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
-                لاگ زنده بلوتوث و رویدادها
+                <span data-i18n="eventsLogTitle">لاگ زنده بلوتوث و رویدادها</span>
                 <button type="button" class="info-btn" onclick="showInfo('eventLog')">i</button>
               </h2>
             </div>
             <div class="flex items-center gap-2">
-              <span id="eventCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 tabular">0 رویداد</span>
-              <button onclick="disconnectDevice()" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-400/30 hover:bg-rose-500/25 transition cursor-pointer">قطع اتصال</button>
+              <span id="eventCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 tabular">0</span>
+              <button onclick="disconnectDevice()" data-i18n="disconnectBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-400/30 hover:bg-rose-500/25 transition cursor-pointer">قطع اتصال</button>
             </div>
           </div>
-          <div id="eventList" class="flex-1 max-h-72 overflow-y-auto space-y-2 text-xs pr-1"></div>
+          <div id="eventList" class="flex-1 max-h-72 overflow-y-auto space-y-2 text-xs pe-1"></div>
         </div>
       </section>
     </div>
@@ -1129,23 +1149,23 @@
   <nav id="mobNavDock" class="md:hidden fixed bottom-2.5 inset-x-2.5 z-40 nav-dock rounded-2xl px-1.5 py-1.5 grid grid-cols-5 gap-1 text-[10px] font-bold">
     <a href="#sec-overview" data-sec="sec-overview" class="mob-dock-item active flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-300">
       <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      <span>نمای زنده</span>
+      <span data-i18n="navOverview">نمای زنده</span>
     </a>
     <a href="#sec-controls" data-sec="sec-controls" class="mob-dock-item flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-300">
       <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-      <span>کنترل‌ها</span>
+      <span data-i18n="navControls">کنترل‌ها</span>
     </a>
     <a href="#sec-hidden" data-sec="sec-hidden" class="mob-dock-item flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-amber-300">
       <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-      <span>مخفی</span>
+      <span data-i18n="navHiddenShort">مخفی</span>
     </a>
     <a href="#sec-charts" data-sec="sec-charts" class="mob-dock-item flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-300">
       <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-      <span>نمودارها</span>
+      <span data-i18n="navCharts">نمودارها</span>
     </a>
     <a href="#sec-specs" data-sec="sec-specs" class="mob-dock-item flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-300">
       <svg class="w-4 h-4 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
-      <span>مشخصات</span>
+      <span data-i18n="navSpecsShort">مشخصات</span>
     </a>
   </nav>
 
@@ -1173,15 +1193,15 @@
       <div class="md-subcard px-3.5 py-2.5 flex items-center justify-between gap-2 text-[11px]">
         <span class="flex items-center gap-2 text-amber-300 font-bold">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-          پایش و تلاش خودکار در پس‌زمینه ادامه دارد...
+          <span data-i18n="retryingBg">پایش و تلاش خودکار در پس‌زمینه ادامه دارد...</span>
         </span>
         <span id="disconnectMacTxt" dir="ltr" class="text-slate-400 tabular">--</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 pt-1">
-        <button onclick="retryReconnectFromModal()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 hover:brightness-110 transition cursor-pointer">⚡ تلاش مجدد فوری</button>
-        <button onclick="closeDisconnectModal(true); openBleModal(true);" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition cursor-pointer">بلوتوث و اسکن</button>
-        <button onclick="closeDisconnectModal(true)" class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">بستن</button>
+        <button onclick="retryReconnectFromModal()" data-i18n="retryNow" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 hover:brightness-110 transition cursor-pointer">⚡ تلاش مجدد فوری</button>
+        <button onclick="closeDisconnectModal(true); openBleModal(true);" data-i18n="bleScanBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition cursor-pointer">بلوتوث و اسکن</button>
+        <button onclick="closeDisconnectModal(true)" data-i18n="closeBtn" class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">بستن</button>
       </div>
     </div>
   </div>
@@ -1196,15 +1216,15 @@
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/></svg>
           </div>
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold">جستجو و اتصال هوشمند بلوتوث</h3>
-            <p id="bleModalStatus" class="text-xs text-slate-400 mt-0.5">اسکن دستگاه‌های بلوتی، وضعیت اتصال فعلی و اتصال خودکار AC70P</p>
+            <h3 class="text-sm sm:text-base font-extrabold" data-i18n="bleModalTitle">جستجو و اتصال هوشمند بلوتوث</h3>
+            <p id="bleModalStatus" class="text-xs text-slate-400 mt-0.5" data-i18n="bleModalSub">اسکن دستگاه‌های بلوتی، وضعیت اتصال فعلی و اتصال خودکار AC70P</p>
           </div>
         </div>
         <button onclick="closeBleModal()" class="w-8 h-8 rounded-full hover:bg-slate-800 flex items-center justify-center text-slate-400 cursor-pointer">✕</button>
       </div>
       <div class="flex items-center gap-2.5 flex-wrap">
-        <button id="modalAutoBtn" onclick="runAutoConnect(true)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 hover:brightness-110 transition cursor-pointer disabled:opacity-60">⚡ تشخیص و اتصال خودکار به AC70P</button>
-        <button id="modalScanBtn" onclick="runManualScan()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition cursor-pointer disabled:opacity-60">اسکن مجدد اطراف</button>
+        <button id="modalAutoBtn" onclick="runAutoConnect(true)" data-i18n="autoConnectBtn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-emerald-400 to-sky-400 text-slate-950 hover:brightness-110 transition cursor-pointer disabled:opacity-60">⚡ تشخیص و اتصال خودکار به AC70P</button>
+        <button id="modalScanBtn" onclick="runManualScan()" data-i18n="rescanBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition cursor-pointer disabled:opacity-60">اسکن مجدد اطراف</button>
       </div>
       <div id="scanSkeleton" class="hidden space-y-2.5 py-2"><div class="skeleton h-14 w-full"></div><div class="skeleton h-14 w-full"></div></div>
       <div id="scanResults" class="max-h-72 overflow-y-auto space-y-2"></div>
@@ -1227,12 +1247,12 @@
       <div class="md-subcard p-4 space-y-3 text-xs sm:text-sm leading-7">
         <p id="infoDesc" class="text-slate-200"></p>
         <div class="pt-3 border-t border-slate-700/60">
-          <div class="text-xs font-extrabold text-emerald-300 mb-1">کاربرد و نکته مهم:</div>
+          <div class="text-xs font-extrabold text-emerald-300 mb-1" data-i18n="infoTipHeading">کاربرد و نکته مهم:</div>
           <p id="infoTip" class="text-xs text-slate-300 leading-6"></p>
         </div>
       </div>
       <div class="flex justify-end">
-        <button onclick="closeInfo()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 hover:bg-sky-300 transition cursor-pointer">متوجه شدم</button>
+        <button onclick="closeInfo()" data-i18n="gotItBtn" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 hover:bg-sky-300 transition cursor-pointer">متوجه شدم</button>
       </div>
     </div>
   </div>
@@ -1441,17 +1461,315 @@
       }
     };
 
+    const INFO_CATALOG_EN = {
+      soc: { tag: "Battery · Reg #102", title: "Battery State of Charge (SoC)", desc: "Displays exact stored energy percentage of the AC70P LiFePO4 battery pack out of 864 Wh nominal capacity.", tip: "LiFePO4 cells endure 3,000+ cycles. Keeping daily charge between 20% and 80% maximizes lifespan, with a full 100% calibration every few months." },
+      packVolt: { tag: "BMS · Reg #100", title: "Total Pack Voltage", desc: "Real-time voltage across the 10S series-connected LiFePO4 battery cells (~32V nominal).", tip: "Normal 10S operating span ranges from ~27V (empty) to 35.5V (full). Sudden sags under load indicate high current draw." },
+      packAmp: { tag: "BMS · Reg #101", title: "Pack Instantaneous Current", desc: "Real-time amperage entering or leaving the internal battery cells during charging or discharging.", tip: "Lower continuous current keeps cell temperatures cooler and improves overall conversion efficiency." },
+      cellVolt: { tag: "10S Analytics", title: "Average Cell Voltage", desc: "Total pack voltage divided across the 10 series LiFePO4 cells, reflecting per-cell charge level.", tip: "Balanced LiFePO4 cells operate cleanly around 3.20V–3.35V; dropping near 2.80V indicates empty pack." },
+      packWatt: { tag: "Engineering", title: "Internal Pack Power", desc: "Direct DC power at the battery terminals (V × A) prior to AC inverter conversion losses.", tip: "Comparing this against AC output wattage reveals internal electronics consumption and inverter efficiency (~85–90%)." },
+      powerFlow: { tag: "Live Monitor", title: "Live Energy Flow Topology", desc: "Animated path of power from AC wall & solar inputs through the converter core into AC and DC outputs.", tip: "When wall AC and AC output are both active, AC70P engages UPS bypass directly without straining cells." },
+      acIn: { tag: "Input · Reg #146 / #1314", title: "AC Mains / Generator Input", desc: "Live wattage, voltage, amperage, and frequency fed into the AC input port.", tip: "Turbo mode fast-charges up to 850–950W and switches to battery backup in under 20 ms on outage." },
+      dcIn: { tag: "Input · Reg #144 / #1213", title: "Solar MPPT / Car DC Input", desc: "Live power, voltage, and current harvested from solar panels or vehicle 12V/24V charger.", tip: "Supports up to 500W solar MPPT input (12–58V DC, max 10A)." },
+      acOut: { tag: "Output · Reg #142 / #1511", title: "230V Pure Sine Inverter Output", desc: "Total AC outlet draw alongside RMS voltage, 50 Hz frequency, and estimated AC current.", tip: "Continuous rating is 1000W; the central bar displays real-time inverter utilization percentage." },
+      dcOut: { tag: "Output · Reg #140", title: "DC / USB / Wireless Output", desc: "Combined power across dual 100W USB-C ports, USB-A ports, 12V/10A socket, and wireless pad.", tip: "Charging laptops via USB-C instead of the AC inverter saves substantial standby energy." },
+      totalKwh: { tag: "Stats · Reg #154", title: "Lifetime Energy Throughput (kWh)", desc: "Cumulative recorded energy counter stored in internal BMS memory in kilowatt-hours.", tip: "Reflects cumulative cycled energy across the station's service life." },
+      usedWh: { tag: "Capacity Math", title: "Discharged Energy From Full", desc: "Watt-hours consumed relative to the 864 Wh nominal LiFePO4 pack capacity.", tip: "Helps gauge exact energy consumed during the current backup cycle." },
+      cycles: { tag: "BMS · Reg #6007 & #154", title: "Battery Cycle Count", desc: "Official BMS full-cycle counter (#6007) alongside equivalent cycles calculated from total throughput (÷ 864 Wh).", tip: "AC70P LiFePO4 cells retain >80% capacity well beyond 3,000 full cycles." },
+      soh: { tag: "BMS · Reg #6006", title: "State of Health (SoH)", desc: "Remaining factory capacity percentage reported directly by the BMS controller.", tip: "A healthy, new pack stays right at 100%." },
+      cellBalance: { tag: "BMS · Reg #6206–#6215", title: "10-Cell Balance Monitor", desc: "Real-time individual voltages for all 10 series cells plus millivolt spread (Delta) between max and min.", tip: "A cell delta under 20 mV demonstrates healthy balance across the pack." },
+      temps: { tag: "NTC Sensors · #6216–#6217", title: "Internal Cell Temperatures (NTC1 & NTC2)", desc: "Live thermal readings from two internal NTC probes mounted directly on the LiFePO4 pack.", tip: "Optimal temperature window is 15°C to 35°C; never charge below freezing." },
+      alarms: { tag: "Safety · Reg #122..#138", title: "BMS Fault & Warning Flags", desc: "Tracks overload, short-circuit, thermal, or over/under-voltage hardware protection events.", tip: "Under normal conditions this reads Healthy (No Faults)." },
+      ctrlAc: { tag: "Control · Reg #2011", title: "AC Inverter Power Switch", desc: "Turns the 230V pure sine wave AC inverter on or off remotely.", tip: "Turn off AC output when unused to eliminate ~15–20W inverter idle draw." },
+      ctrlDc: { tag: "Control · Reg #2012", title: "DC & USB Power Switch", desc: "Enables or disables USB-C, USB-A, 12V car socket, and wireless charging pad.", tip: "Use DC directly for routers, LED lights, and Type-C laptops." },
+      ctrlLift: { tag: "Power · Reg #2021", title: "Power Lifting Mode (2000W)", desc: "Smartly steps down voltage for heavy resistive heating appliances up to 2000W without overload cutoff.", tip: "Strictly for resistive heaters/kettles — keep disabled for sensitive electronics or compressors." },
+      ctrlCharge: { tag: "Charge · Reg #2020", title: "AC Charging Speed Preset", desc: "Selects Standard (~600W balanced), Silent (~270W whisper-quiet overnight), or Turbo (850–950W, 80% in ~45m).", tip: "Silent or Standard extends battery thermal longevity when fast charging isn't needed." },
+      ctrlEcoAc: { tag: "ECO · Reg #2017–2019", title: "AC ECO Auto-Shutoff", desc: "Automatically turns off AC inverter if load stays below threshold for the configured duration (1–4h).", tip: "Disable when running low-wattage continuous gear like modems or cameras." },
+      ctrlEcoDc: { tag: "ECO · Reg #2014–2016", title: "DC ECO Auto-Shutoff", desc: "Cuts off DC/USB ports automatically after 1–4 hours when draw stays below minimum threshold.", tip: "Disable if charging smartwatches or small power banks overnight." },
+      ctrlDisp: { tag: "Display · Reg #2067", title: "Unit LCD Sleep Timer", desc: "Controls front LCD backlight timeout (30s, 1m, 5m, or Always On).", tip: "Choosing 30s or 1m trims standby consumption during extended outages." },
+      hidGrid: { tag: "Hidden · Reg #2225", title: "Grid Self-Adaptation", desc: "Widens AC charger voltage/frequency tolerance to prevent dropouts on noisy grid supply.", tip: "Enable if wall charging trips repeatedly during brownouts or voltage fluctuations." },
+      hidGen: { tag: "Hidden · Reg #2246", title: "Generator Mode", desc: "Tunes AC input tracking for portable fuel generators and non-utility inverter sine waves.", tip: "Enable only when charging from portable generators." },
+      hidSocRange: { tag: "Protection · #2022–2023", title: "SoC Charge/Discharge Window", desc: "Sets hard discharge cutoff floor and charge limit ceiling to shield cells from 0%/100% continuous stress.", tip: "10–90% or 20–80% dramatically boosts LiFePO4 calendar life in 24/7 UPS duty." },
+      hidRawTable: { tag: "Pro Tool", title: "Modbus Holding Register Inspector", desc: "Displays raw register values in decimal and hex, plus manual writes for registers >=2000.", tip: "Intended for diagnostics and experimental parameter tuning." },
+      chartPower: { tag: "Trends", title: "Battery & Power History Chart", desc: "Plots SoC (green), total input wattage (amber), and output wattage (sky) stored in SQLite.", tip: "Switch 1h / 4h / 24h / 7d windows and hover to inspect exact readings." },
+      chartVolt: { tag: "Cell Health", title: "Pack Voltage & Thermal Stability", desc: "Tracks pack RMS voltage alongside ambient NTC cell temperature over time.", tip: "Steady voltage declines confirm healthy cells; sharp dips show transient surge loads." },
+      chartMix: { tag: "Distribution", title: "Instantaneous Power Breakdown", desc: "Visualizes share across AC input, solar input, AC output, and DC/USB outputs.", tip: "Center total displays combined simultaneous power flow." },
+      specsCard: { tag: "Hardware", title: "Hardware Identity & Versions", desc: "Authentic serial number, BLE MAC address, BMS version, and sub-module revisions.", tip: "Useful reference for warranty and official Bluetti firmware tracking." },
+      eventLog: { tag: "Diagnostics", title: "Live BLE Event Stream", desc: "Records BLE scans, ECDH/AES handshakes, remote commands, and failure retries.", tip: "Inspect here for immediate visibility into connection drops or command confirmations." }
+    };
+
+    const I18N = {
+      fa: {
+        checking: "در حال بررسی...", encBadge: "ECDH رمزنگاری‌شده", detectingModel: "در حال شناسایی خودکار مدل و ظرفیت...",
+        navOverview: "نمای زنده", navControls: "کنترل‌ها", navHidden: "تنظیمات مخفی", navCharts: "نمودارها", navSpecs: "مشخصات فنی",
+        navHiddenShort: "مخفی", navSpecsShort: "مشخصات",
+        pollRateTitle: "بازه بروزرسانی زنده اطلاعات (ثانیه)", refreshLbl: "رفرش:", bleBtnTitle: "مدیریت بلوتوث، اسکن دستگاه‌ها و اتصال خودکار",
+        bleConnectBtn: "بلوتوث و اتصال خودکار", themeBtnTitle: "تغییر تم", needBle: "نیاز به اتصال بلوتوث",
+        scanReconnectBtn: "اسکن و اتصال مجدد", statusHeroTitle: "وضعیت لحظه‌ای باتری LiFePO4",
+        packVolt: "ولتاژ پک", packAmp: "جریان پک", cellVolt: "میانگین هر سلول", packWatt: "توان داخلی پک",
+        powerFlowTitle: "دیاگرام زنده جریان انرژی و تحلیل لحظه‌ای", powerFlowSub: "مسیر زنده ورودی‌ها (AC / خورشیدی)، هسته مبدل انرژی، خروجی‌ها و سلامت BMS",
+        hdrIn: "ورودی:", hdrOut: "خروجی:", gridAc: "برق شهر (AC)", readyConnect: "آماده اتصال", solarDc: "خورشیدی / DC", max500w: "حداکثر ۵۰۰ وات",
+        inIdle: "ورودی غیرفعال", outIdle: "خروجی غیرفعال", netBatteryPower: "برآیند توان باتری", totalInputLbl: "جمع ورودی", totalOutputLbl: "جمع خروجی", invLoadLbl: "بار اینورتر",
+        acOutTitle: "خروجی AC (اینورتر)", pureSine220: "۲۲۰ ولت سینوس خالص", dcOutTitle: "خروجی DC / USB", directPd: "پورت‌های مستقیم و PD",
+        loadSplitTitle: "سهم توزیع بار خروجی (AC در برابر DC)", noActiveLoad: "بدون مصرف فعال", acInvColon: "اینورتر AC:", dcUsbColon: "پورت‌های DC / USB:",
+        cyclesLbl: "تعداد سایکل", sohLbl: "سلامت باتری (SoH)", totalKwhLbl: "مجموع انرژی", tempNtc1: "دمای باتری (NTC1)", tempNtc2: "دمای باتری (NTC2)",
+        bmsAlarmsLbl: "هشدارهای BMS", healthyShort: "سالم", cells10Title: "ولتاژ و توازن تک‌تک ۱۰ سلول باتری LiFePO4", deltaInit: "اختلاف سلول‌ها: -- mV",
+        controlsSecTitle: "مدیریت خروجی‌ها و توان مصرفی AC70P", controlsSecSub: "کنترل پورت‌های AC/DC، سرعت شارژ و تنظیمات بهینه‌سازی مصرف",
+        ctrlAcTitle: "خروجی برق AC", ctrlAcSub: "اینورتر ۲۳۰V (پیوسته ۱۰۰۰W)", ctrlDcTitle: "خروجی DC / USB", ctrlDcSub: "پورت‌های USB-C، USB-A و ۱۲V",
+        ctrlLiftTitle: "Power Lifting", ctrlLiftSub: "راه‌اندازی بارهای مقاومتی تا ۲۰۰۰W", chgSpeedTitle: "حالت سرعت شارژ AC",
+        chgStd: "استاندارد", chgSilent: "بی‌صدا", chgTurbo: "توربو",
+        acEcoTitle: "صرفه‌جویی AC ECO", dcEcoTitle: "صرفه‌جویی DC ECO", lcdTimerTitle: "تایمر صفحه نمایش LCD", lcdTimerSub: "مدت روشن ماندن نمایشگر بدنه",
+        secAdvTitle: "تنظیمات پیشرفته حفاظت باتری و شبکه", secAdvSub: "بهینه‌سازی پایداری برق شهر، سازگاری با ژنراتور و مدیریت هوشمند عمر سلول‌های LiFePO4",
+        gridEnhTitle: "تقویت پایداری شبکه (Grid Self-Adaptation)", gridEnhSub: "تثبیت شارژ هنگام نوسان ولتاژ یا افت فرکانس برق شهر",
+        genModeTitle: "حالت ژنراتور (Generator Mode)", genModeSub: "سازگاری ورودی AC با موتور برق و منابع ولتاژ ناپایدار",
+        socProtTitle: "محدوده حفاظت شارژ باتری (SoC Protection)", socProtSub: "تعیین کف دشارژ و سقف شارژ برای افزایش طول عمر باتری در استفاده دائمی",
+        socFloorTitle: "کف حفاظت دشارژ (توقف مصرف)", socFloorSub: "با رسیدن باتری به این درصد، خروجی برای حفظ ذخیره اضطراری قطع می‌شود.",
+        socCeilTitle: "سقف حفاظت شارژ (توقف شارژ)", socCeilSub: "محدود کردن شارژ روی ۸۰–۹۰٪ در حالت برق دائمی (UPS)، استهلاک سلول‌ها را کم می‌کند.",
+        presetsLbl: "حالت‌های آماده:", presetDefault: "↺ حالت پیش‌فرض (۰–۱۰۰٪)", presetMaxLife: "🛡️ عمر حداکثری (۲۰–۸۰٪)", presetUps: "🏠 استاندارد UPS (۱۰–۹۰٪)", presetReserve: "⚡ ذخیره اضطراری (۳۰–۱۰۰٪)",
+        applySocBtn: "اعمال محدوده حفاظت", regInspectorTitle: "مشاهده و عیب‌یابی رجیسترهای سیستم (بخش تخصصی)", toggleExpand: "باز / بسته",
+        regFilterPh: "جستجو بر اساس شماره رجیستر یا نام (مثلاً 2020 یا ECO)...", regAddrPh: "رجیستر (>=2000)", regValPh: "مقدار", sendManualBtn: "ارسال دستی",
+        colReg: "رجیستر", colCat: "دسته", colDesc: "توضیح", colNumVal: "مقدار عددی",
+        chartPowerTitle: "نمودار روان تاریخچه باتری و توان ورودی / خروجی", rng1hLong: "۱ ساعت", rng4hLong: "۴ ساعت", rng24hLong: "۲۴ ساعت", rng7dLong: "۷ روز",
+        kpiSocRange: "بازه باتری:", kpiOutRange: "میانگین / پیک مصرف:", kpiInRange: "میانگین / پیک ورودی:", kpiVoltRange: "نوسان ولتاژ پک:",
+        chartVoltTitle: "نمودار پایداری ولتاژ پک (V) و دمای باتری (°C)", chartVoltSub: "سلول‌های ۱۰S: ۲۵.۶ تا ۳۶.۵ ولت · دمای ایمن: ۰ تا ۴۵°C",
+        chartMixTitle: "تفکیک و سهم توان لحظه‌ای", totalFlowLbl: "کل جابجایی",
+        hwSpecsTitle: "شناسنامه سخت‌افزاری و معماری AC70P", verifiedHw: "سخت‌افزار تأییدشده",
+        archCap: "ظرفیت LiFePO4", archInv: "اینورتر پیوسته / پیک", archSolar: "ورودی خورشیدی MPPT", archUps: "سرعت سوئیچ UPS",
+        specModelLbl: "مدل دستگاه", specSnLbl: "شماره سریال (SN)", specMacLbl: "آدرس بلوتوث (MAC)", specBmsLbl: "نسخه BMS / BCU", specModLbl: "ماژول‌های فرعی", specPackLbl: "شناسه پک داخلی",
+        eventsLogTitle: "لاگ زنده بلوتوث و رویدادها", disconnectBtn: "قطع اتصال",
+        retryingBg: "پایش و تلاش خودکار در پس‌زمینه ادامه دارد...", retryNow: "⚡ تلاش مجدد فوری", bleScanBtn: "بلوتوث و اسکن", closeBtn: "بستن",
+        bleModalTitle: "جستجو و اتصال هوشمند بلوتوث", bleModalSub: "اسکن دستگاه‌های بلوتی، وضعیت اتصال فعلی و اتصال خودکار AC70P",
+        autoConnectBtn: "⚡ تشخیص و اتصال خودکار به AC70P", autoConnecting: "⏳ در حال تشخیص و اتصال...", rescanBtn: "اسکن مجدد اطراف",
+        infoTipHeading: "کاربرد و نکته مهم:", gotItBtn: "متوجه شدم"
+      },
+      en: {
+        checking: "Checking...", encBadge: "ECDH Encrypted", detectingModel: "Auto-detecting model and capacity...",
+        navOverview: "Live View", navControls: "Controls", navHidden: "Advanced", navCharts: "Charts", navSpecs: "Specs & Log",
+        navHiddenShort: "Advanced", navSpecsShort: "Specs",
+        pollRateTitle: "Live Refresh Interval (seconds)", refreshLbl: "Refresh:", bleBtnTitle: "Bluetooth Scan & Auto-Connect",
+        bleConnectBtn: "Bluetooth & Auto-Connect", themeBtnTitle: "Switch Light / Dark Theme", needBle: "Bluetooth Connection Needed",
+        scanReconnectBtn: "Scan & Reconnect", statusHeroTitle: "LiFePO4 Battery Live Status",
+        packVolt: "Pack Voltage", packAmp: "Pack Current", cellVolt: "Avg Cell Voltage", packWatt: "Internal Pack Power",
+        powerFlowTitle: "Live Energy Flow Topology & Telemetry", powerFlowSub: "Real-time AC / Solar inputs, inverter core hub, outputs & BMS safety diagnostics",
+        hdrIn: "Input:", hdrOut: "Output:", gridAc: "Grid Input (AC)", readyConnect: "Ready to connect", solarDc: "Solar / DC Input", max500w: "Max 500 W",
+        inIdle: "Input Idle", outIdle: "Output Idle", netBatteryPower: "Net Battery Power", totalInputLbl: "Total Input", totalOutputLbl: "Total Output", invLoadLbl: "Inverter Load",
+        acOutTitle: "AC Output (Inverter)", pureSine220: "230V Pure Sine Wave", dcOutTitle: "DC / USB Output", directPd: "Direct PD & Car Ports",
+        loadSplitTitle: "Output Load Distribution (AC vs DC)", noActiveLoad: "No active load", acInvColon: "AC Inverter:", dcUsbColon: "DC / USB Ports:",
+        cyclesLbl: "Cycle Count", sohLbl: "Battery SoH", totalKwhLbl: "Total Energy", tempNtc1: "Battery Temp (NTC1)", tempNtc2: "Battery Temp (NTC2)",
+        bmsAlarmsLbl: "BMS Alarms", healthyShort: "Healthy", cells10Title: "10-Cell LiFePO4 Individual Voltage & Balance", deltaInit: "Cell Delta: -- mV",
+        controlsSecTitle: "Power & Output Management (AC70P)", controlsSecSub: "Toggle AC/DC outlets, fast charging preset, and energy-saving modes",
+        ctrlAcTitle: "AC Outlet Inverter", ctrlAcSub: "230V Pure Sine (1000W cont.)", ctrlDcTitle: "DC / USB Outlets", ctrlDcSub: "USB-C PD, USB-A & 12V Car",
+        ctrlLiftTitle: "Power Lifting", ctrlLiftSub: "Resistive heating loads up to 2000W", chgSpeedTitle: "AC Charging Speed",
+        chgStd: "Standard", chgSilent: "Silent", chgTurbo: "Turbo ⚡",
+        acEcoTitle: "AC ECO Auto-Shutoff", dcEcoTitle: "DC ECO Auto-Shutoff", lcdTimerTitle: "LCD Screen Sleep Timer", lcdTimerSub: "Built-in front screen backlight timeout",
+        secAdvTitle: "Advanced Battery & Grid Protection", secAdvSub: "Mains stability tuning, generator compatibility & smart LiFePO4 longevity limits",
+        gridEnhTitle: "Grid Self-Adaptation", gridEnhSub: "Stabilize AC charging against unstable grid voltage or frequency",
+        genModeTitle: "Generator Mode", genModeSub: "Adapt AC input tracking for fuel generators & noisy sources",
+        socProtTitle: "Smart Battery SoC Protection", socProtSub: "Set discharge floor & charge ceiling to extend battery cycle life in UPS operation",
+        socFloorTitle: "Discharge Floor Limit (Cutoff)", socFloorSub: "Turns off outputs once battery hits this floor to preserve backup reserve.",
+        socCeilTitle: "Charge Ceiling Limit (Stop)", socCeilSub: "Capping charge at 80–90% for 24/7 UPS duty reduces chemical cell wear.",
+        presetsLbl: "Quick Presets:", presetDefault: "↺ Default (0–100%)", presetMaxLife: "🛡️ Max Life (20–80%)", presetUps: "🏠 UPS Std (10–90%)", presetReserve: "⚡ Reserve (30–100%)",
+        applySocBtn: "Apply Protection Limits", regInspectorTitle: "System Register Inspector (Pro Diagnostics)", toggleExpand: "Expand / Collapse",
+        regFilterPh: "Search register address or label (e.g. 2020 or ECO)...", regAddrPh: "Reg (>=2000)", regValPh: "Value", sendManualBtn: "Send Write",
+        colReg: "Register", colCat: "Category", colDesc: "Description", colNumVal: "Value",
+        chartPowerTitle: "Smooth Battery SoC & Power History Chart", rng1hLong: "1 Hour", rng4hLong: "4 Hours", rng24hLong: "24 Hours", rng7dLong: "7 Days",
+        kpiSocRange: "Battery Range:", kpiOutRange: "Avg / Peak Load:", kpiInRange: "Avg / Peak Input:", kpiVoltRange: "Pack Voltage Span:",
+        chartVoltTitle: "Pack Voltage (V) & Cell Temperature (°C) Stability", chartVoltSub: "10S Cells: 25.6V – 36.5V · Safe Thermal: 0 – 45°C",
+        chartMixTitle: "Instantaneous Power Breakdown", totalFlowLbl: "Total Flow",
+        hwSpecsTitle: "AC70P Hardware Identity & Architecture", verifiedHw: "Verified Hardware",
+        archCap: "LiFePO4 Capacity", archInv: "Cont. / Surge Inverter", archSolar: "MPPT Solar Input", archUps: "UPS Switchover",
+        specModelLbl: "Device Model", specSnLbl: "Serial Number (SN)", specMacLbl: "Bluetooth MAC", specBmsLbl: "BMS / BCU Version", specModLbl: "Sub-Modules", specPackLbl: "Internal Pack ID",
+        eventsLogTitle: "Live Bluetooth & Event Stream", disconnectBtn: "Disconnect",
+        retryingBg: "Auto-reconnecting in background...", retryNow: "⚡ Retry Now", bleScanBtn: "BLE & Scan", closeBtn: "Close",
+        bleModalTitle: "Smart Bluetooth Radar & Auto-Connect", bleModalSub: "Scan nearby BLUETTI units, check link state & auto-connect AC70P",
+        autoConnectBtn: "⚡ Auto-Detect & Connect AC70P", autoConnecting: "⏳ Auto-Connecting...", rescanBtn: "Rescan Nearby",
+        infoTipHeading: "Usage & Pro Tip:", gotItBtn: "Got it"
+      }
+    };
+
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo(0, 0);
 
     const state = {
-      telemetry: null, config: null, controls: {}, hiddenRegisters: [],
-      rangeHours: 1, powerChart: null, voltChart: null, mixChart: null,
+      telemetry: null, config: null, controls: {}, hiddenRegisters: [], lastEvents: [], lastScan: null, lastHist: null,
+      rangeHours: 1, powerChart: null, voltChart: null, mixChart: null, lang: 'fa',
       busyControl: false, bleBusy: false, socEditing: false, initialReady: false,
       serverFailCount: 0, disconnectDismissed: false, wasConnected: false, activeSection: 'sec-overview'
     };
     const $ = (id) => document.getElementById(id);
+    const L = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.fa[key] || key;
+
+    function translateStatusNote(note, t) {
+      if (state.lang !== 'en') return note || (t?.connected ? 'متصل' : 'قطع');
+      if (t?.connected) return t.encrypted ? 'Connected · Encrypted' : 'Connected · Standard';
+      if (!note) return 'Disconnected';
+      if (note.includes('تلاش مجدد')) return 'Retrying BLE connection...';
+      if (note.includes('در حال اتصال')) return 'Connecting BLE...';
+      if (note.includes('در انتظار انتخاب')) return 'Select AC70P to connect';
+      if (note.includes('۴ تلاش') || note.includes('برقرار نشد')) return 'BLE failed after 4 attempts';
+      if (note.includes('قطع')) return 'Disconnected';
+      return note;
+    }
+
+    const REG_EN_LABELS = {
+      100: 'Total Pack Voltage (×0.01 V)', 101: 'Pack Current (×0.1 A)', 102: 'Battery SoC (%)', 104: 'Est. Remaining Time (×0.1 h)',
+      122: 'Inverter Type / Base Status', 140: 'DC Output Power (W)', 142: 'AC Output Power (W)', 144: 'Solar / DC Input Power (W)',
+      146: 'AC / Grid Input Power (W)', 154: 'Total Energy Throughput (×0.1 kWh)', 1151: 'Ambient Temp Sensor / NTC1',
+      1152: 'Inverter Temp Sensor / NTC2', 1153: 'DC-DC Temp Sensor / Status', 1213: 'DC Input Voltage (×0.1 V)', 1214: 'DC Input Current (×0.1 A)',
+      1300: 'AC Input Frequency (×0.1 Hz)', 1314: 'AC Input Voltage (×0.1 V)', 1315: 'AC Input Current (×0.1 A)',
+      1500: 'AC Output Frequency (×0.1 Hz)', 1511: 'AC Output Voltage (×0.1 V)', 2011: 'AC Output Switch', 2012: 'DC / USB Output Switch',
+      2014: 'DC ECO Mode', 2015: 'DC ECO Timer (hours)', 2016: 'DC ECO Power Threshold (W)',
+      2017: 'AC ECO Mode', 2018: 'AC ECO Timer (hours)', 2019: 'AC ECO Power Threshold (W)',
+      2020: 'Charging Speed (0=Std, 1=Silent, 2=Turbo)', 2021: 'Power Lifting Mode (2000W)',
+      2022: 'Battery Discharge Floor (SoC Min %)', 2023: 'Battery Charge Ceiling (SoC Max %)',
+      2067: 'LCD Sleep Timer (2=30s..5=Always)', 2225: 'Grid Self-Adaptation (Grid Enhancement)', 2246: 'Generator / Weak Grid Mode',
+      6003: 'BMS Pack Voltage (×0.01 V)', 6004: 'BMS Pack Current (×0.1 A)', 6005: 'BMS SoC (%)',
+      6006: 'Battery Health SoH (%)', 6007: 'BMS Full Cycle Count', 6175: 'BMS / BCU Firmware Version',
+      6178: 'BMU Firmware Version', 6181: 'Safety Module Version', 6184: 'High Voltage (HV) Module Version',
+      6204: 'Series Battery Cell Count', 6205: 'NTC Temperature Sensor Count', 6216: 'Battery NTC 1 Temp (°C + 40)', 6217: 'Battery NTC 2 Temp (°C + 40)'
+    };
+    const CAT_EN_LABELS = {
+      'باتری': 'Battery', 'تشخیصی': 'Diagnostic', 'خروجی': 'Output', 'ورودی': 'Input', 'انرژی': 'Energy',
+      'دما': 'Thermal', 'کنترل': 'Control', 'کنترل مخفی': 'Advanced Control', 'BMS باتری': 'BMS Battery',
+      'فریم‌ور': 'Firmware', 'تله‌متری خام': 'Raw Telemetry'
+    };
+
+    function translateReg(r) {
+      if (state.lang !== 'en') return { category: r.category, label: r.label };
+      const category = CAT_EN_LABELS[r.category] || r.category;
+      let label = REG_EN_LABELS[r.address];
+      if (!label) {
+        const m = /^رجیستر داخلی #(\d+)$/.exec(r.label || '');
+        label = m ? `Internal Register #${m[1]}` : r.label;
+      }
+      return { category, label };
+    }
+
+    function translateError(msg) {
+      if (state.lang !== 'en' || !msg) return msg;
+      return msg
+        .replace('سرویس GATT بلوتی (FF01/FF02) روی دستگاه یافت نشد (ممکن است دستگاه به موبایل یا برنامه دیگری متصل باشد).', 'BLUETTI GATT service (FF01/FF02) not found (device may still be linked to another phone or app).')
+        .replace('دستگاه AC70P به دست‌دهی بلوتوث پاسخ نداد (ممکن است هنوز به گوشی یا نشست قبلی متصل باشد).', 'AC70P did not respond to BLE handshake (may still be bound to another session).')
+        .replace('اتصال برقرار شد ولی زمان دست‌دهی رمزنگاری بلوتوث تمام شد.', 'Connected, but BLE encryption handshake timed out.')
+        .replace('ارتباط با رجیسترهای اصلی AC70P برقرار نشد؛ اتصال مجدد انجام می‌شود.', 'Failed reading primary AC70P registers; reconnecting...')
+        .replace('پاسخی از رجیسترهای AC70P دریافت نشد؛ نشست بلوتوث بازنشانی می‌شود.', 'No response from AC70P registers; resetting BLE session.')
+        .replace('بلوتوث ویندوز خاموش است.', 'Windows Bluetooth is turned off.')
+        .replace('بلوتوث ویندوز خاموش است', 'Windows Bluetooth is turned off.')
+        .replace('بلوتوث گوشی خاموش است.', 'Phone Bluetooth is turned off.')
+        .replace('بلوتوث گوشی خاموش است', 'Phone Bluetooth is turned off.')
+        .replace('دسترسی بلوتوث اندروید صادر نشده است.', 'Android Bluetooth permission not granted.')
+        .replace('دسترسی بلوتوث گوشی تایید نشده است.', 'Android Bluetooth permission required.')
+        .replace('آداپتور بلوتوث پیدا نشد.', 'No Bluetooth adapter found.')
+        .replace('آداپتور بلوتوث یافت نشد.', 'No Bluetooth adapter found.')
+        .replace('اتصال به دستگاه بلوتوث برقرار نشد.', 'Could not connect to BLE device.')
+        .replace('اتصال بلوتوث برقرار نیست.', 'Bluetooth is not connected.')
+        .replace('لینک بلوتوث بسته شده است.', 'Bluetooth link closed.')
+        .replace('ارسال پکت بلوتوث ناموفق بود.', 'Failed sending BLE packet.')
+        .replace('ارتباط بلوتوث هنگام دست‌دهی قطع شد.', 'Bluetooth disconnected during handshake.')
+        .replace('ارتباط بلوتوث قطع شد.', 'Bluetooth link disconnected.')
+        .replace('دستگاه AC70P پیدا نشد.', 'AC70P device not found.')
+        .replace(/دستگاه بلوتوث\s+([^\s]+)\s+(?:پیدا|یافت)\s+نشد\.?/g, 'BLE device $1 not found.')
+        .replace(/پاسخی برای نوشتن رجیستر\s+(\d+)\s+دریافت نشد\.?/g, 'No acknowledgment for register $1 write.')
+        .replace(/خطا در ارسال به بلوتوث:\s*/g, 'BLE write error: ')
+        .replace(/خطا در اشتراک نوتیفیکیشن FF01:\s*/g, 'Failed subscribing to FF01 notify: ')
+        .replace(/پیدا نشد|یافت نشد/g, 'not found');
+    }
+
+    function translateEventMsg(msg) {
+      if (state.lang !== 'en' || !msg) return msg;
+      let s = msg;
+      if (s === 'دستگاه در کش ویندوز نبود؛ در حال اسکن کوتاه فعال برای یافتن آن...') return 'Device not cached in Windows; running short active BLE scan...';
+      if (s.includes('پس از ۴ بار تلاش متوالی ارتباط با AC70P برقرار نشد')) return 'Warning: Could not connect to AC70P after 4 consecutive attempts (auto-retry continues).';
+      if (s.startsWith('جستجوی اولیه ناموفق بود:')) return 'Initial auto-discovery failed: ' + translateError(s.replace('جستجوی اولیه ناموفق بود:', '').trim());
+      if (s.includes('دست‌دهی رمزنگاری') && s.includes('با موفقیت')) s = s.replace('دستگاه ', '').replace(': دست‌دهی رمزنگاری بلوتی (ECDH/AES) با موفقیت تکمیل شد.', ': BLUETTI ECDH/AES handshake completed.');
+      else if (s.includes('دست‌دهی رمزنگاری بلوتی تکمیل شد')) s = s.replace('دستگاه ', '').replace(': دست‌دهی رمزنگاری بلوتی تکمیل شد.', ': BLUETTI handshake completed.');
+      else if (s.includes('اتصال باز آماده شد')) s = s.replace('دستگاه ', '').replace(': اتصال باز آماده شد.', ': Open BLE session ready.');
+      else if (s.includes('در حال اتصال بلوتوث گوشی به')) s = s.replace('در حال اتصال بلوتوث گوشی به ', 'Connecting phone BLE to ');
+      else if (s.includes('در حال اتصال بلوتوث به')) s = s.replace('در حال اتصال بلوتوث به ', 'Connecting via BLE to ');
+      else if (s.includes('اسکن بلوتوث')) s = s.replace('اسکن بلوتوث', 'BLE Scan').replace('دستگاه یافت شد', 'device(s) found').replace('بلوتی', 'BLUETTI');
+      else if (s.includes('تنظیمات ذخیره شد')) s = s.replace('تنظیمات ذخیره شد (بازه خوانش:', 'Settings saved (poll:').replace('ثانیه)', 's)');
+      else if (s.includes('اتصال توسط کاربر قطع شد')) s = 'Disconnected by user.';
+      else if (s.startsWith('اتصال بلوتوث با ')) s = s.replace('اتصال بلوتوث با ', 'Bluetooth disconnected from ').replace(' قطع شد.', '.');
+      else if (s.includes('به‌صورت خودکار پیدا و متصل شد')) s = s.replace('دستگاه ', 'Auto-connected to ').replace(' به‌صورت خودکار پیدا و متصل شد.', '');
+      else if (s.includes('تنظیم دستگاه روی')) s = s.replace('تنظیم دستگاه روی ', 'Target set to ');
+      else if (s.includes('تلاش ناموفق بلوتوث')) s = s.replace('تلاش ناموفق بلوتوث', 'BLE retry failed');
+      else if (s.includes('جستجوی خودکار اولیه')) s = 'Running initial auto-discovery for BLUETTI AC70P...';
+      else if (s.includes('نوشتن مستقیم رجیستر مخفی')) s = s.replace('نوشتن مستقیم رجیستر مخفی ', 'Wrote register ').replace(' انجام شد.', '.');
+      else if (s.includes('هایبرنیت خودکار ویندوز فعال شد')) s = s.replace('شارژ به ', 'Battery reached ').replace(' رسید؛ هایبرنیت خودکار ویندوز فعال شد.', '; auto-hibernate triggered.');
+      else if (s.includes('ارسال شد')) s = s.replace('فرمان ', 'Command ').replace(' به رجیستر ', ' written to reg ').replace(' ارسال شد.', '.');
+      return translateError(s);
+    }
+
+    function applyTheme(isDark, persist = true) {
+      document.documentElement.classList.toggle('dark', isDark);
+      if ($('themeSunIco')) $('themeSunIco').classList.toggle('hidden', !isDark);
+      if ($('themeMoonIco')) $('themeMoonIco').classList.toggle('hidden', isDark);
+      if (persist) { try { localStorage.setItem('ac70p_theme', isDark ? 'dark' : 'light'); } catch {} }
+      for (const k of ['powerChart', 'voltChart', 'mixChart']) {
+        if (state[k]) { state[k].destroy(); state[k] = null; }
+      }
+      if (state.telemetry) updateMixChart(state.telemetry);
+      if (state.lastHist) updateCharts(state.lastHist);
+    }
+
+    function applyLang(lang, persist = true) {
+      state.lang = lang === 'en' ? 'en' : 'fa';
+      const isEn = state.lang === 'en';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      if (persist) { try { localStorage.setItem('ac70p_lang', state.lang); } catch {} }
+
+      if ($('langTagFa') && $('langTagEn')) {
+        $('langTagFa').classList.toggle('text-emerald-400', !isEn);
+        $('langTagFa').classList.toggle('text-slate-400', isEn);
+        $('langTagEn').classList.toggle('text-emerald-400', isEn);
+        $('langTagEn').classList.toggle('text-slate-400', !isEn);
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const val = L(el.dataset.i18n);
+        if (val) el.textContent = val;
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const val = L(el.dataset.i18nTitle);
+        if (val) el.title = val;
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const val = L(el.dataset.i18nPh);
+        if (val) el.placeholder = val;
+      });
+
+      const pollSel = $('cfgPollSec');
+      if (pollSel) {
+        [...pollSel.options].forEach(o => {
+          o.textContent = isEn ? `${o.value} sec` : `${o.value} ثانیه`;
+        });
+      }
+      ['acEcoHours', 'dcEcoHours'].forEach(id => {
+        const s = $(id);
+        if (s) [...s.options].forEach(o => {
+          o.textContent = isEn ? `${o.value} hr${o.value === '1' ? '' : 's'}` : `${o.value} ساعت`;
+        });
+      });
+      const dt = $('dispTimeout');
+      if (dt) {
+        const lbl = isEn
+          ? { '2': '30 sec', '3': '1 min', '4': '5 min', '5': 'Always On' }
+          : { '2': '۳۰ ثانیه', '3': '۱ دقیقه', '4': '۵ دقیقه', '5': 'همیشه روشن' };
+        [...dt.options].forEach(o => { if (lbl[o.value]) o.textContent = lbl[o.value]; });
+      }
+      if (!state.bleBusy && $('modalAutoBtn')) $('modalAutoBtn').textContent = L('autoConnectBtn');
+
+      for (const k of ['powerChart', 'voltChart', 'mixChart']) {
+        if (state[k]) { state[k].destroy(); state[k] = null; }
+      }
+      if (state.telemetry) renderTelemetry(state.telemetry);
+      if (state.lastEvents.length) renderEvents(state.lastEvents);
+      if (state.lastScan) renderScanList(state.lastScan);
+      if (state.lastHist) updateCharts(state.lastHist); else refreshHistory();
+      setTimeout(positionNavSlider, 40);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionNavSlider);
+    }
 
     async function apiFetch(url, options = {}, timeoutMs = 20000, retryOnce = true) {
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -1463,13 +1781,13 @@
           let payload = null;
           try { payload = await res.json(); } catch { payload = null; }
           if (!res.ok) {
-            throw new Error(payload?.error || `خطای سرور (کد ${res.status})`);
+            throw new Error(payload?.error || (state.lang === 'en' ? `Server error (${res.status})` : `خطای سرور (کد ${res.status})`));
           }
           return payload;
         } catch (err) {
           clearTimeout(timer);
           if (err?.name === 'AbortError') {
-            throw new Error('زمان انتظار پاسخ به پایان رسید؛ دوباره تلاش کنید.');
+            throw new Error(state.lang === 'en' ? 'Request timed out; please retry.' : 'زمان انتظار پاسخ به پایان رسید؛ دوباره تلاش کنید.');
           }
           const isNetErr = err instanceof TypeError || /failed to fetch/i.test(err?.message || '');
           if (isNetErr && retryOnce && attempt === 0) {
@@ -1477,7 +1795,7 @@
             continue;
           }
           if (isNetErr) {
-            throw new Error('ارتباط با سرویس محلی برقرار نشد؛ مطمئن شوید برنامه BluettiAC70P در حال اجراست.');
+            throw new Error(state.lang === 'en' ? 'Cannot reach local BluettiAC70P service.' : 'ارتباط با سرویس محلی برقرار نشد؛ مطمئن شوید برنامه BluettiAC70P در حال اجراست.');
           }
           throw err;
         }
@@ -1485,7 +1803,8 @@
     }
 
     function showInfo(key) {
-      const item = INFO_CATALOG[key];
+      const cat = state.lang === 'en' ? INFO_CATALOG_EN : INFO_CATALOG;
+      const item = cat[key] || INFO_CATALOG[key];
       if (!item) return;
       $('infoTag').textContent = item.tag;
       $('infoTitle').textContent = item.title;
@@ -1570,7 +1889,8 @@
       toast._t = setTimeout(() => el.classList.add('hidden'), 3400);
     }
 
-    $('themeBtn').onclick = () => document.documentElement.classList.toggle('dark');
+    $('themeBtn').onclick = () => applyTheme(!document.documentElement.classList.contains('dark'), true);
+    $('langBtn').onclick = () => applyLang(state.lang === 'en' ? 'fa' : 'en', true);
     $('openBleModalBtn').onclick = () => openBleModal(true);
 
     function openBleModal(autoScan = false) {
@@ -1584,7 +1904,7 @@
       if ($('modalScanBtn')) $('modalScanBtn').disabled = busy;
       if ($('modalAutoBtn')) {
         $('modalAutoBtn').disabled = busy;
-        $('modalAutoBtn').textContent = busy ? '⏳ در حال تشخیص و اتصال...' : '⚡ تشخیص و اتصال خودکار به AC70P';
+        $('modalAutoBtn').textContent = busy ? L('autoConnecting') : L('autoConnectBtn');
       }
     }
 
@@ -1594,12 +1914,12 @@
       $('radarPulse').classList.remove('hidden');
       $('scanSkeleton').classList.remove('hidden');
       $('scanResults').innerHTML = '';
-      $('bleModalStatus').textContent = 'در حال بررسی دستگاه‌های متصل و اسکن بلوتوث (۵ ثانیه)...';
+      $('bleModalStatus').textContent = state.lang === 'en' ? 'Checking active links and scanning BLE (5s)...' : 'در حال بررسی دستگاه‌های متصل و اسکن بلوتوث (۵ ثانیه)...';
       try {
         const data = await apiFetch('/api/ble/scan', { method: 'POST' }, 20000);
         renderScanList(data);
       } catch (e) {
-        $('bleModalStatus').textContent = 'خطا در اسکن بلوتوث: ' + e.message;
+        $('bleModalStatus').textContent = (state.lang === 'en' ? 'Scan error: ' : 'خطا در اسکن بلوتوث: ') + e.message;
         toast(e.message);
       } finally {
         $('radarPulse').classList.add('hidden');
@@ -1615,29 +1935,27 @@
         $('radarPulse').classList.remove('hidden');
         $('scanSkeleton').classList.remove('hidden');
         $('scanResults').innerHTML = '';
-        $('bleModalStatus').textContent = 'در حال بررسی اتصال فعلی و تشخیص خودکار AC70P...';
+        $('bleModalStatus').textContent = state.lang === 'en' ? 'Scanning and auto-connecting to AC70P...' : 'در حال بررسی اتصال فعلی و تشخیص خودکار AC70P...';
       } else {
-        toast('در حال بررسی و اتصال خودکار به AC70P...');
+        toast(state.lang === 'en' ? 'Scanning & auto-connecting to AC70P...' : 'در حال بررسی و اتصال خودکار به AC70P...');
       }
 
       try {
         const data = await apiFetch('/api/ble/auto-connect', { method: 'POST' }, 25000);
         if (data.scan) renderScanList(data.scan);
         if (data.connected && data.selected) {
-          if (data.alreadyConnected) {
-            toast(`اتصال به ${data.selected.name} برقرار و فعال است`);
-          } else {
-            toast(`به ${data.selected.name} متصل شد!`);
-          }
+          toast(state.lang === 'en'
+            ? (data.alreadyConnected ? `Already connected to ${data.selected.name}` : `Connected to ${data.selected.name}!`)
+            : (data.alreadyConnected ? `اتصال به ${data.selected.name} برقرار و فعال است` : `به ${data.selected.name} متصل شد!`));
           if (fromModal) closeBleModal();
           await refreshNow();
         } else {
           openBleModal(false);
-          $('bleModalStatus').textContent = 'دستگاه BLUETTI پیدا نشد؛ بلوتوث ویندوز و روشن بودن AC70P را بررسی کنید.';
-          toast('دستگاه AC70P پیدا نشد');
+          $('bleModalStatus').textContent = state.lang === 'en' ? 'No BLUETTI device found; check Windows Bluetooth & ensure AC70P is powered on.' : 'دستگاه BLUETTI پیدا نشد؛ بلوتوث ویندوز و روشن بودن AC70P را بررسی کنید.';
+          toast(state.lang === 'en' ? 'AC70P not found' : 'دستگاه AC70P پیدا نشد');
         }
       } catch (e) {
-        if (fromModal) $('bleModalStatus').textContent = 'خطا: ' + e.message;
+        if (fromModal) $('bleModalStatus').textContent = (state.lang === 'en' ? 'Error: ' : 'خطا: ') + e.message;
         toast(e.message);
       } finally {
         $('radarPulse').classList.add('hidden');
@@ -1648,35 +1966,40 @@
 
     function renderScanList(data) {
       if (!data) return;
+      state.lastScan = data;
+      const isEn = state.lang === 'en';
       if (data.radioState !== 'on') {
-        $('bleModalStatus').textContent = data.radioState === 'off' ? 'بلوتوث ویندوز خاموش است!' : 'آداپتور بلوتوث پیدا نشد.';
+        $('bleModalStatus').textContent = data.radioState === 'off'
+          ? (isEn ? 'Windows Bluetooth is turned off!' : 'بلوتوث ویندوز خاموش است!')
+          : (isEn ? 'No Bluetooth adapter found.' : 'آداپتور بلوتوث پیدا نشد.');
         return;
       }
       const list = data.devices || [];
-      $('bleModalStatus').textContent = `${list.length} دستگاه یافت شد (${list.filter(d => d.isBluetti).length} بلوتی)`;
+      const bCount = list.filter(d => d.isBluetti).length;
+      $('bleModalStatus').textContent = isEn ? `${list.length} device(s) found (${bCount} BLUETTI)` : `${list.length} دستگاه یافت شد (${bCount} بلوتی)`;
       if (!list.length) {
-        $('scanResults').innerHTML = `<div class="text-center text-xs text-slate-400 py-6">هیچ دستگاهی یافت نشد.</div>`;
+        $('scanResults').innerHTML = `<div class="text-center text-xs text-slate-400 py-6">${isEn ? 'No Bluetooth devices found.' : 'هیچ دستگاهی یافت نشد.'}</div>`;
         return;
       }
       const activeMac = (state.telemetry?.connected ? state.telemetry?.macAddress : '') || '';
       $('scanResults').innerHTML = list.map(d => {
         const isConn = !!(d.isConnected || (activeMac && d.address.toUpperCase() === activeMac.toUpperCase()));
-        const sigText = d.rssi < 0 ? `${d.rssi} dBm` : 'متصل مستقیم';
+        const sigText = d.rssi < 0 ? `${d.rssi} dBm` : (isEn ? 'Connected' : 'متصل مستقیم');
         const sigColor = d.rssi === 0 ? 'text-emerald-400' : d.rssi >= -65 ? 'text-emerald-400' : d.rssi >= -80 ? 'text-amber-400' : 'text-rose-400';
         const badge = d.isBluetti
           ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${d.model || 'BLUETTI'}</span>`
-          : `<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-400">سایر</span>`;
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-400">${isEn ? 'Other' : 'سایر'}</span>`;
         const connPill = isConn
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">متصل فعلی</span>`
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">${isEn ? 'Active' : 'متصل فعلی'}</span>`
           : '';
         const actionBtn = isConn
-          ? `<button onclick="disconnectDevice()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40 hover:bg-rose-500/30 transition shrink-0 cursor-pointer">قطع اتصال</button>`
-          : `<button onclick="connectDevice('${d.address}', '${d.name.replace(/'/g, '')}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 hover:bg-sky-300 transition shrink-0 cursor-pointer">اتصال</button>`;
+          ? `<button onclick="disconnectDevice()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40 hover:bg-rose-500/30 transition shrink-0 cursor-pointer">${isEn ? 'Disconnect' : 'قطع اتصال'}</button>`
+          : `<button onclick="connectDevice('${d.address}', '${d.name.replace(/'/g, '')}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 hover:bg-sky-300 transition shrink-0 cursor-pointer">${isEn ? 'Connect' : 'اتصال'}</button>`;
         return `
           <div class="md-subcard p-3 ${isConn ? 'border-sky-400/50 bg-sky-500/5' : d.isBluetti ? 'border-emerald-500/45' : ''} flex items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap"><span class="text-sm font-bold truncate">${d.name}</span>${badge}${connPill}</div>
-              <div dir="ltr" class="text-[11px] text-slate-400 mt-0.5 tabular text-right">${d.address} · <span class="${sigColor}">${sigText}</span></div>
+              <div dir="ltr" class="text-[11px] text-slate-400 mt-0.5 tabular bidi-start">${d.address} · <span class="${sigColor}">${sigText}</span></div>
             </div>
             ${actionBtn}
           </div>`;
@@ -1686,17 +2009,17 @@
     async function connectDevice(mac, name) {
       if (state.bleBusy) return;
       setBleBusy(true);
-      $('bleModalStatus').textContent = `در حال اتصال به ${name}...`;
+      $('bleModalStatus').textContent = state.lang === 'en' ? `Connecting to ${name}...` : `در حال اتصال به ${name}...`;
       try {
         await apiFetch('/api/ble/connect', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ macAddress: mac, deviceName: name })
         }, 25000, false);
-        toast(`اتصال به ${name} برقرار شد`);
+        toast(state.lang === 'en' ? `Connected to ${name}` : `اتصال به ${name} برقرار شد`);
         closeBleModal();
         await refreshNow();
       } catch (e) {
-        $('bleModalStatus').textContent = 'خطا در اتصال: ' + e.message;
+        $('bleModalStatus').textContent = (state.lang === 'en' ? 'Connection error: ' : 'خطا در اتصال: ') + e.message;
         toast(e.message);
       } finally {
         setBleBusy(false);
@@ -1706,7 +2029,7 @@
     async function disconnectDevice() {
       try {
         await apiFetch('/api/ble/disconnect', { method: 'POST' }, 10000, false);
-        toast('اتصال قطع شد');
+        toast(state.lang === 'en' ? 'Disconnected' : 'اتصال قطع شد');
         await refreshNow();
         if (!$('bleModal').classList.contains('hidden')) {
           runManualScan();
@@ -1730,8 +2053,8 @@
       }
       if ($('socProtectModeBadge')) {
         $('socProtectModeBadge').textContent = (minP === 0 && maxP === 100)
-          ? 'حالت پیش‌فرض کارخانه (۰٪ – ۱۰۰٪)'
-          : `محدوده حفاظت: ${minP}٪ – ${maxP}٪`;
+          ? (state.lang === 'en' ? 'Default Window (0% – 100%)' : 'حالت پیش‌فرض کارخانه (۰٪ – ۱۰۰٪)')
+          : (state.lang === 'en' ? `Protected Window: ${minP}% – ${maxP}%` : `محدوده حفاظت: ${minP}٪ – ${maxP}٪`);
       }
       const markPreset = (id, on) => {
         const el = $(id);
@@ -1756,7 +2079,7 @@
       $('socMaxRange').value = 100;
       renderSocPreview(0, 100);
       state.busyControl = true;
-      toast('در حال بازنشانی به حالت پیش‌فرض (۰٪ – ۱۰۰٪)...');
+      toast(state.lang === 'en' ? 'Resetting to factory default (0% – 100%)...' : 'در حال بازنشانی به حالت پیش‌فرض (۰٪ – ۱۰۰٪)...');
       try {
         await apiFetch('/api/control', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1768,9 +2091,9 @@
         }, 12000, false);
         state.socEditing = false;
         if (data?.telemetry) renderTelemetry(data.telemetry);
-        toast('حالت پیش‌فرض باتری (۰٪ – ۱۰۰٪) فعال شد ✅');
+        toast(state.lang === 'en' ? 'Default range (0% – 100%) restored ✅' : 'حالت پیش‌فرض باتری (۰٪ – ۱۰۰٪) فعال شد ✅');
       } catch (e) {
-        toast('خطای بازنشانی پیش‌فرض: ' + e.message);
+        toast((state.lang === 'en' ? 'Reset failed: ' : 'خطای بازنشانی پیش‌فرض: ') + e.message);
       } finally {
         state.busyControl = false;
       }
@@ -1831,7 +2154,7 @@
       const minV = Math.max(0, Math.min(50, Math.round(Number($('socMinIn').value) || 0)));
       const maxV = Math.max(50, Math.min(100, Math.round(Number($('socMaxIn').value) || 100)));
       state.busyControl = true;
-      toast(`در حال اعمال محدوده حفاظت (${minV}% تا ${maxV}%)...`);
+      toast(state.lang === 'en' ? `Applying protection limits (${minV}% – ${maxV}%)...` : `در حال اعمال محدوده حفاظت (${minV}% تا ${maxV}%)...`);
       try {
         await apiFetch('/api/control', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1843,9 +2166,9 @@
         }, 12000, false);
         state.socEditing = false;
         if (data?.telemetry) renderTelemetry(data.telemetry);
-        toast(`محدوده حفاظت (${minV}% تا ${maxV}%) ذخیره شد ✅`);
+        toast(state.lang === 'en' ? `Protection window (${minV}% – ${maxV}%) saved ✅` : `محدوده حفاظت (${minV}% تا ${maxV}%) ذخیره شد ✅`);
       } catch (e) {
-        toast('خطای ثبت محدوده حفاظت: ' + e.message);
+        toast((state.lang === 'en' ? 'Error saving limits: ' : 'خطای ثبت محدوده حفاظت: ') + e.message);
       } finally {
         state.busyControl = false;
       }
@@ -1855,18 +2178,18 @@
       if (state.busyControl) return;
       state.busyControl = true;
       const intVal = typeof value === 'boolean' ? (value ? 1 : 0) : Number(value);
-      toast('در حال ارسال فرمان به AC70P...');
+      toast(state.lang === 'en' ? 'Sending command to AC70P...' : 'در حال ارسال فرمان به AC70P...');
       try {
         const res = await fetch('/api/control', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ control, value: intVal })
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'فرمان رد شد');
+        if (!res.ok || !data.ok) throw new Error(data.error || (state.lang === 'en' ? 'Command rejected' : 'فرمان رد شد'));
         renderTelemetry(data.telemetry);
-        toast('فرمان با موفقیت اعمال شد');
+        toast(state.lang === 'en' ? 'Command applied successfully' : 'فرمان با موفقیت اعمال شد');
       } catch (e) {
-        toast('خطای فرمان: ' + e.message);
+        toast((state.lang === 'en' ? 'Command error: ' : 'خطای فرمان: ') + e.message);
       } finally {
         state.busyControl = false;
       }
@@ -1874,15 +2197,19 @@
 
     async function sendRawRegister() {
       const addr = Number($('rawRegAddr').value), val = Number($('rawRegVal').value);
-      if (!addr || addr < 2000) return toast('آدرس رجیستر باید >= 2000 باشد');
-      toast(`در حال ارسال ${val} به رجیستر #${addr}...`);
+      if (!addr || addr < 2000) return toast(state.lang === 'en' ? 'Register address must be >= 2000' : 'آدرس رجیستر باید >= 2000 باشد');
+      toast(state.lang === 'en' ? `Writing ${val} to register #${addr}...` : `در حال ارسال ${val} به رجیستر #${addr}...`);
       const res = await fetch('/api/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ address: addr, value: val })
       });
       const data = await res.json();
-      if (res.ok && data.ok) { renderTelemetry(data.telemetry); toast(`رجیستر #${addr} بروزرسانی شد`); }
-      else toast('خطا: ' + (data.error || 'ناموفق'));
+      if (res.ok && data.ok) {
+        renderTelemetry(data.telemetry);
+        toast(state.lang === 'en' ? `Register #${addr} updated` : `رجیستر #${addr} بروزرسانی شد`);
+      } else {
+        toast((state.lang === 'en' ? 'Error: ' : 'خطا: ') + (data.error || (state.lang === 'en' ? 'Failed' : 'ناموفق')));
+      }
     }
 
     let pollTimerId = null;
@@ -1907,9 +2234,9 @@
         resetPollTimer(sec);
         const ico = $('pollSyncIco');
         if (ico) { ico.classList.remove('sync-tick'); void ico.offsetWidth; ico.classList.add('sync-tick'); }
-        toast(`زمان رفرش روی ${sec} ثانیه تنظیم شد ⏱️`);
+        toast(state.lang === 'en' ? `Refresh rate set to ${sec}s ⏱️` : `زمان رفرش روی ${sec} ثانیه تنظیم شد ⏱️`);
       } catch (e) {
-        toast('خطا در ذخیره زمان رفرش: ' + e.message);
+        toast((state.lang === 'en' ? 'Save error: ' : 'خطا در ذخیره زمان رفرش: ') + e.message);
       }
     }
 
@@ -1936,31 +2263,39 @@
 
         const t = data.telemetry;
         const hasTarget = !!(data.config?.macAddress || t?.macAddress);
+        const isEn = state.lang === 'en';
         if (t?.connected) {
           const hadPopup = !$('disconnectModal').classList.contains('hidden');
           closeDisconnectModal(false);
           state.disconnectDismissed = false;
-          if (hadPopup) toast('اتصال با AC70P مجدداً برقرار شد ✅');
+          if (hadPopup) toast(isEn ? 'Reconnected to AC70P ✅' : 'اتصال با AC70P مجدداً برقرار شد ✅');
           state.wasConnected = true;
         } else if (hasTarget && (data.consecutiveFailures || 0) >= 4) {
-          $('disconnectBadge').textContent = `${data.consecutiveFailures} تلاش متوالی ناموفق`;
-          $('disconnectTitle').textContent = 'اتصال بلوتوث با AC70P قطع شد';
+          $('disconnectBadge').textContent = isEn ? `${data.consecutiveFailures} failed attempts` : `${data.consecutiveFailures} تلاش متوالی ناموفق`;
+          $('disconnectTitle').textContent = isEn ? 'Bluetooth Connection to AC70P Lost' : 'اتصال بلوتوث با AC70P قطع شد';
           $('disconnectMacTxt').textContent = data.config?.macAddress || t?.macAddress || '--';
-          $('disconnectReason').textContent = t?.lastError
-            ? `پس از ${data.consecutiveFailures} بار تلاش متوالی، ارتباط برقرار نشد (${t.lastError}). لطفاً روشن بودن AC70P و بلوتوث ویندوز را بررسی کنید.`
-            : `پس از ${data.consecutiveFailures} بار تلاش متوالی، دستگاه AC70P پاسخ نداد. لطفاً فاصله و روشن بودن بلوتوث دستگاه را بررسی کنید.`;
+          $('disconnectReason').textContent = isEn
+            ? (t?.lastError
+              ? `Could not connect after ${data.consecutiveFailures} consecutive attempts (${translateError(t.lastError)}). Check that AC70P is powered on and Bluetooth is enabled.`
+              : `AC70P did not respond after ${data.consecutiveFailures} consecutive attempts. Check distance and Bluetooth state.`)
+            : (t?.lastError
+              ? `پس از ${data.consecutiveFailures} بار تلاش متوالی، ارتباط برقرار نشد (${t.lastError}). لطفاً روشن بودن AC70P و بلوتوث ویندوز را بررسی کنید.`
+              : `پس از ${data.consecutiveFailures} بار تلاش متوالی، دستگاه AC70P پاسخ نداد. لطفاً فاصله و روشن بودن بلوتوث دستگاه را بررسی کنید.`);
           if (!state.disconnectDismissed && $('bleModal').classList.contains('hidden')) {
             $('disconnectModal').classList.remove('hidden');
           }
         }
       } catch {
         state.serverFailCount++;
-        $('connText').textContent = `سرویس پاسخ نمی‌دهد (${state.serverFailCount}/4)`;
+        const isEn = state.lang === 'en';
+        $('connText').textContent = isEn ? `Service unreachable (${state.serverFailCount}/4)` : `سرویس پاسخ نمی‌دهد (${state.serverFailCount}/4)`;
         if (state.serverFailCount >= 4 && !state.disconnectDismissed) {
-          $('disconnectBadge').textContent = `${state.serverFailCount} تلاش ناموفق ارتباط با سرویس`;
-          $('disconnectTitle').textContent = 'ارتباط با برنامه BluettiAC70P قطع شد';
+          $('disconnectBadge').textContent = isEn ? `${state.serverFailCount} service timeouts` : `${state.serverFailCount} تلاش ناموفق ارتباط با سرویس`;
+          $('disconnectTitle').textContent = isEn ? 'Connection to BluettiAC70P Service Lost' : 'ارتباط با برنامه BluettiAC70P قطع شد';
           $('disconnectMacTxt').textContent = '127.0.0.1:18950';
-          $('disconnectReason').textContent = 'پس از ۴ تلاش متوالی، سرور محلی BluettiAC70P پاسخ نداد. مطمئن شوید برنامه در پس‌زمینه باز و در حال اجرا است.';
+          $('disconnectReason').textContent = isEn
+            ? 'The local BluettiAC70P backend did not respond after 4 consecutive checks. Verify the desktop app is still running.'
+            : 'پس از ۴ تلاش متوالی، سرور محلی BluettiAC70P پاسخ نداد. مطمئن شوید برنامه در پس‌زمینه باز و در حال اجرا است.';
           $('disconnectModal').classList.remove('hidden');
         }
       }
@@ -1974,7 +2309,7 @@
         if (sel) {
           if (![...sel.options].some(o => o.value === val)) {
             const opt = document.createElement('option');
-            opt.value = val; opt.textContent = `${val} ثانیه`; opt.className = 'bg-slate-900 text-slate-100';
+            opt.value = val; opt.textContent = state.lang === 'en' ? `${val} sec` : `${val} ثانیه`; opt.className = 'bg-slate-900 text-slate-100';
             sel.appendChild(opt);
           }
           sel.value = val;
@@ -1989,9 +2324,11 @@
       state.telemetry = t;
       state.controls = t.controls || {};
       state.hiddenRegisters = t.hiddenRegisters || [];
+      const isEn = state.lang === 'en';
+      const loc = isEn ? 'en-US' : 'fa-IR';
 
       $('connDot').className = `w-2 h-2 rounded-full ${t.connected ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-amber-400'}`;
-      $('connText').textContent = t.connected ? (t.statusNote || 'متصل') : (t.statusNote || 'قطع');
+      $('connText').textContent = translateStatusNote(t.statusNote, t);
       $('encBadge').classList.toggle('hidden', !t.encrypted);
       $('encBadge').classList.toggle('inline-flex', !!t.encrypted);
       $('subHeader').textContent = `${t.deviceType || 'BLUETTI'} · ${t.capacityWh ? t.capacityWh + ' Wh · ' : ''}SN: ${t.serialNumber || '--'} · BMS ${t.bmsVersion || '--'} · ${t.macAddress || '--'}`;
@@ -1999,8 +2336,10 @@
       const showAlert = !t.connected && (!!t.lastError || !t.macAddress);
       $('alertBanner').classList.toggle('hidden', !showAlert);
       if (showAlert) {
-        $('alertTitle').textContent = !t.macAddress ? 'دستگاه AC70P انتخاب نشده است' : 'ارتباط بلوتوث برقرار نشد';
-        $('alertDesc').textContent = t.lastError || 'روی «جستجوی بلوتوث» بزنید.';
+        $('alertTitle').textContent = !t.macAddress
+          ? (isEn ? 'No AC70P Device Selected' : 'دستگاه AC70P انتخاب نشده است')
+          : (isEn ? 'Bluetooth Connection Failed' : 'ارتباط بلوتوث برقرار نشد');
+        $('alertDesc').textContent = translateError(t.lastError) || (isEn ? 'Click "Bluetooth & Auto-Connect" to connect.' : 'روی «جستجوی بلوتوث» بزنید.');
       }
 
       const soc = t.soc ?? 0, circ = 653.45;
@@ -2014,7 +2353,7 @@
       $('socVal').textContent = t.soc != null ? `${soc}%` : '--%';
       $('whVal').textContent = t.remainingWh != null && t.capacityWh != null ? `${t.remainingWh} / ${t.capacityWh} Wh` : `-- / ${t.capacityWh ?? '--'} Wh`;
 
-      $('stateChip').textContent = charging ? '⚡ در حال شارژ' : discharging ? '🔋 در حال تخلیه' : 'آماده‌باش';
+      $('stateChip').textContent = charging ? (isEn ? '⚡ Charging' : '⚡ در حال شارژ') : discharging ? (isEn ? '🔋 Discharging' : '🔋 در حال تخلیه') : (isEn ? 'Standby' : 'آماده‌باش');
       $('stateChip').className = `px-3 py-1 rounded-full text-[11px] font-extrabold border shadow-sm ${
         charging ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40 animate-pulse'
         : discharging ? 'bg-sky-500/15 text-sky-300 border-sky-400/35'
@@ -2022,11 +2361,12 @@
 
       const activeMins = charging ? t.minutesToFull : t.minutesToEmpty;
       if (activeMins > 0 && activeMins < 6000) {
-        $('etaVal').textContent = (charging ? 'پر شدن تا ' : 'دوام باتری: ') + formatMins(activeMins);
+        $('etaVal').textContent = (charging ? (isEn ? 'Full in ' : 'پر شدن تا ') : (isEn ? 'Runtime: ' : 'دوام باتری: ')) + formatMins(activeMins);
         const target = new Date(Date.now() + activeMins * 60000);
-        $('etaClock').textContent = `ساعت ${target.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })}`;
+        const tStr = target.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+        $('etaClock').textContent = isEn ? `ETA ${tStr}` : `ساعت ${tStr}`;
       } else {
-        $('etaVal').textContent = t.connected ? 'مصرف در حالت پایدار' : 'در انتظار داده';
+        $('etaVal').textContent = t.connected ? (isEn ? 'Idle / Steady' : 'مصرف در حالت پایدار') : (isEn ? 'Waiting for data' : 'در انتظار داده');
         $('etaClock').textContent = '';
       }
 
@@ -2046,22 +2386,22 @@
       $('hubOutSum').textContent = `${totOut} W`;
 
       $('acInW').textContent = `${acIn} W`;
-      $('acInStatus').textContent = acIn > 0 ? '⚡ در حال شارژ از برق شهر' : 'آماده اتصال';
+      $('acInStatus').textContent = acIn > 0 ? (isEn ? '⚡ Charging from Grid AC' : '⚡ در حال شارژ از برق شهر') : L('readyConnect');
       $('acInStatus').className = `text-[10px] ${acIn > 0 ? 'text-emerald-300 font-bold' : 'text-slate-400'}`;
       $('acInSub').textContent = t.acInputVoltage != null ? `${t.acInputVoltage.toFixed(1)} V · ${(t.acInputCurrent ?? 0).toFixed(1)} A · ${(t.acInputFrequency ?? 0).toFixed(1)} Hz` : '-- V · -- A · -- Hz';
 
       $('dcInW').textContent = `${dcIn} W`;
-      $('dcInStatus').textContent = dcIn > 0 ? '☀️ در حال دریافت توان DC' : 'حداکثر ۵۰۰ وات';
+      $('dcInStatus').textContent = dcIn > 0 ? (isEn ? '☀️ Receiving Solar/DC Power' : '☀️ در حال دریافت توان DC') : L('max500w');
       $('dcInStatus').className = `text-[10px] ${dcIn > 0 ? 'text-amber-300 font-bold' : 'text-slate-400'}`;
       $('dcInSub').textContent = t.dcInputVoltage != null ? `${t.dcInputVoltage.toFixed(1)} V · ${(t.dcInputCurrent ?? 0).toFixed(1)} A` : '-- V · -- A';
 
       $('acOutW').textContent = `${acOut} W`;
-      $('acOutStatus').textContent = acOut > 0 ? '🔌 مصرف‌کننده فعال' : (t.controls?.acOutputOn ? 'روشن (بدون بار)' : 'خاموش');
+      $('acOutStatus').textContent = acOut > 0 ? (isEn ? '🔌 Active AC Load' : '🔌 مصرف‌کننده فعال') : (t.controls?.acOutputOn ? (isEn ? 'On (Idle)' : 'روشن (بدون بار)') : (isEn ? 'Off' : 'خاموش'));
       $('acOutStatus').className = `text-[10px] ${acOut > 0 ? 'text-sky-300 font-bold' : 'text-slate-400'}`;
       $('acOutSub').textContent = t.acOutputVoltage != null ? `${t.acOutputVoltage.toFixed(1)} V · ${(t.acOutputFrequency ?? 0).toFixed(1)} Hz · ${(t.acOutputEstimatedCurrent ?? 0).toFixed(2)} A` : '-- V · -- Hz';
 
       $('dcOutW').textContent = `${dcOut} W`;
-      $('dcOutStatus').textContent = dcOut > 0 ? '🔌 مصرف DC فعال' : (t.controls?.dcOutputOn ? 'روشن (بدون بار)' : 'خاموش');
+      $('dcOutStatus').textContent = dcOut > 0 ? (isEn ? '🔌 Active DC/USB Load' : '🔌 مصرف DC فعال') : (t.controls?.dcOutputOn ? (isEn ? 'On (Idle)' : 'روشن (بدون بار)') : (isEn ? 'Off' : 'خاموش'));
       $('dcOutStatus').className = `text-[10px] ${dcOut > 0 ? 'text-purple-300 font-bold' : 'text-slate-400'}`;
 
       // Individual SVG Energy Conduits
@@ -2079,12 +2419,12 @@
       $('mobFlowIn').className = `flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] font-bold ${
         totIn > 0 ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300' : 'bg-slate-800/70 border-slate-700/60 text-slate-400'}`;
       $('mobFlowIn').querySelector('svg').classList.toggle('flow-vert-anim', totIn > 0);
-      $('mobFlowInTxt').textContent = totIn > 0 ? `ورود انرژی (${totIn} W)` : 'ورودی غیرفعال';
+      $('mobFlowInTxt').textContent = totIn > 0 ? (isEn ? `Power In (${totIn} W)` : `ورود انرژی (${totIn} W)`) : L('inIdle');
 
       $('mobFlowOut').className = `flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] font-bold ${
         totOut > 0 ? 'bg-sky-500/15 border-sky-400/40 text-sky-300' : 'bg-slate-800/70 border-slate-700/60 text-slate-400'}`;
       $('mobFlowOut').querySelector('svg').classList.toggle('flow-vert-anim', totOut > 0);
-      $('mobFlowOutTxt').textContent = totOut > 0 ? `ارسال به خروجی (${totOut} W)` : 'خروجی غیرفعال';
+      $('mobFlowOutTxt').textContent = totOut > 0 ? (isEn ? `Power Out (${totOut} W)` : `ارسال به خروجی (${totOut} W)`) : L('outIdle');
 
       // Energy Core Hub
       const net = t.netBatteryPower ?? 0;
@@ -2093,7 +2433,7 @@
         charging ? 'text-emerald-300' : discharging ? 'text-sky-300' : 'text-slate-100'}`;
       $('energyHubCard').classList.toggle('hub-charging', charging);
       $('energyHubCard').classList.toggle('hub-discharging', discharging);
-      $('hubModeBadge').textContent = charging ? '⚡ در حال شارژ' : discharging ? '🔋 در حال تخلیه' : '⏸ آماده‌باش';
+      $('hubModeBadge').textContent = charging ? (isEn ? '⚡ Charging' : '⚡ در حال شارژ') : discharging ? (isEn ? '🔋 Discharging' : '🔋 در حال تخلیه') : (isEn ? '⏸ Standby' : '⏸ آماده‌باش');
       $('hubModeBadge').className = `px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${
         charging ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
         : discharging ? 'bg-sky-500/20 text-sky-200 border-sky-400/40'
@@ -2119,12 +2459,14 @@
       $('distDcBar').style.width = `${dcPct}%`;
       $('distAcPct').textContent = `${acPct}%`;
       $('distDcPct').textContent = `${dcPct}%`;
-      $('distSummaryTxt').textContent = totOut > 0 ? `کل مصرف لحظه‌ای: ${totOut} W (حداکثر توان اینورتر 1000 W)` : 'بدون مصرف فعال';
+      $('distSummaryTxt').textContent = totOut > 0
+        ? (isEn ? `Total Live Load: ${totOut} W (Max Inverter 1000 W)` : `کل مصرف لحظه‌ای: ${totOut} W (حداکثر توان اینورتر 1000 W)`)
+        : L('noActiveLoad');
 
       $('totalKwhVal').textContent = t.totalEnergyKwh != null ? `${t.totalEnergyKwh.toFixed(1)} kWh` : '-- kWh';
       $('usedWhVal').textContent = t.usedWh != null ? `${t.usedWh} Wh` : '-- Wh';
       $('cycleVal').textContent = t.cycleCount != null
-        ? `${t.cycleCount} سایکل${t.equivalentCycles != null ? ` (${t.equivalentCycles})` : ''}`
+        ? `${t.cycleCount} ${isEn ? 'cycles' : 'سایکل'}${t.equivalentCycles != null ? ` (${t.equivalentCycles})` : ''}`
         : '--';
       $('sohVal').textContent = t.batterySohPercent != null ? `${t.batterySohPercent}%` : '--%';
       $('sohBar').style.width = `${Math.max(0, Math.min(100, t.batterySohPercent || 0))}%`;
@@ -2132,23 +2474,25 @@
       $('tempInvVal').textContent = t.tempInverter != null ? `${t.tempInverter.toFixed(0)} °C` : '--';
 
       const cells = t.cellVoltages || [];
-      $('cellDeltaBadge').textContent = t.cellDeltaMv != null ? `اختلاف توازن: ${t.cellDeltaMv} mV` : 'اختلاف توازن: --';
+      $('cellDeltaBadge').textContent = t.cellDeltaMv != null
+        ? (isEn ? `Cell Delta: ${t.cellDeltaMv} mV` : `اختلاف توازن: ${t.cellDeltaMv} mV`)
+        : (isEn ? 'Cell Delta: --' : 'اختلاف توازن: --');
       $('cellGrid').innerHTML = cells.length
         ? cells.map((v, idx) => {
             const pct = Math.max(0, Math.min(100, ((v - 2.8) / (3.65 - 2.8)) * 100));
             return `
               <div class="md-subcard p-2.5 text-center">
-                <div class="text-[10px] text-slate-400 font-bold">سلول ${idx + 1}</div>
+                <div class="text-[10px] text-slate-400 font-bold">${isEn ? `Cell ${idx + 1}` : `سلول ${idx + 1}`}</div>
                 <div class="text-sm font-extrabold tabular text-purple-300 mt-0.5" dir="ltr">${v.toFixed(3)} V</div>
                 <div class="w-full h-1.5 rounded-full bg-slate-800 mt-1.5 overflow-hidden">
                   <div class="h-full bg-gradient-to-l from-emerald-400 to-purple-400" style="width:${pct.toFixed(0)}%"></div>
                 </div>
               </div>`;
           }).join('')
-        : `<div class="col-span-full text-center text-xs text-slate-400 py-3">در حال خواندن ولتاژ سلول‌ها...</div>`;
+        : `<div class="col-span-full text-center text-xs text-slate-400 py-3">${isEn ? 'Waiting for cell voltage telemetry...' : 'در حال خواندن ولتاژ سلول‌ها...'}</div>`;
 
       const alarms = [...(t.faults || []), ...(t.warnings || [])];
-      $('alarmBadge').textContent = alarms.length ? alarms.join(', ') : 'سالم (بدون خطا)';
+      $('alarmBadge').textContent = alarms.length ? alarms.join(', ') : (isEn ? 'Healthy (OK)' : 'سالم (بدون خطا)');
       $('alarmBadge').className = `text-xs font-extrabold ${alarms.length ? 'text-rose-400' : 'text-emerald-400'}`;
       $('alarmDot').className = `w-2 h-2 rounded-full shrink-0 animate-pulse ${alarms.length ? 'bg-rose-400' : 'bg-emerald-400'}`;
       $('alarmCard').className = `md-subcard p-3 text-center border-t-2 ${alarms.length ? 'border-t-rose-400/70' : 'border-t-emerald-400/35'}`;
@@ -2178,11 +2522,11 @@
       }
       if ($('socLiveMarker') && t.soc != null) {
         $('socLiveMarker').style.left = `calc(${Math.max(0, Math.min(100, t.soc))}% - 2px)`;
-        $('socCurrentTxt').textContent = `شارژ فعلی: ${t.soc}%`;
+        $('socCurrentTxt').textContent = isEn ? `Current SoC: ${t.soc}%` : `شارژ فعلی: ${t.soc}%`;
       }
 
-      $('acEcoInfo').textContent = `خاموشی در بار زیر ${c.acEcoMinPower ?? '--'} وات`;
-      $('dcEcoInfo').textContent = `خاموشی در بار زیر ${c.dcEcoMinPower ?? '--'} وات`;
+      $('acEcoInfo').textContent = isEn ? `Auto-off below ${c.acEcoMinPower ?? '--'} W` : `خاموشی در بار زیر ${c.acEcoMinPower ?? '--'} وات`;
+      $('dcEcoInfo').textContent = isEn ? `Auto-off below ${c.dcEcoMinPower ?? '--'} W` : `خاموشی در بار زیر ${c.dcEcoMinPower ?? '--'} وات`;
 
       [0, 1, 2].forEach(m => {
         const b = $('chg' + m);
@@ -2193,56 +2537,68 @@
       $('specSerial').textContent = t.serialNumber || '--';
       $('specMac').textContent = t.macAddress || '--';
       $('specBms').textContent = t.bmsVersion || '--';
-      $('specSubVer').textContent = [t.bmuVersion, t.safetyVersion, t.hvVersion].filter(Boolean).join(' / ') || 'تک‌ماژول';
-      $('specPackId').textContent = [t.packType, t.packSerial].filter(Boolean).join(' · ') || 'پک داخلی ۱۰S';
-      $('lastUpdateText').textContent = 'بروزرسانی: ' + new Date(t.timestamp).toLocaleTimeString('fa-IR');
+      $('specSubVer').textContent = [t.bmuVersion, t.safetyVersion, t.hvVersion].filter(Boolean).join(' / ') || (isEn ? 'Single-Module' : 'تک‌ماژول');
+      $('specPackId').textContent = [t.packType, t.packSerial].filter(Boolean).join(' · ') || (isEn ? 'Internal 10S Pack' : 'پک داخلی ۱۰S');
+      $('lastUpdateText').textContent = (isEn ? 'Updated: ' : 'بروزرسانی: ') + new Date(t.timestamp).toLocaleTimeString(loc);
 
       renderHiddenRegisters();
       updateMixChart(t);
     }
 
     function renderHiddenRegisters() {
+      const isEn = state.lang === 'en';
       const q = ($('regFilter')?.value || '').trim().toLowerCase();
-      const rows = (state.hiddenRegisters || []).filter(r =>
-        !q || String(r.address).includes(q) || r.label.toLowerCase().includes(q) || r.category.toLowerCase().includes(q));
-      $('regCountBadge').textContent = `${state.hiddenRegisters.length} رجیستر فعال`;
-      $('regTableBody').innerHTML = rows.map(r => `
+      const rows = (state.hiddenRegisters || []).filter(r => {
+        const tr = translateReg(r);
+        return !q || String(r.address).includes(q)
+          || r.label.toLowerCase().includes(q) || r.category.toLowerCase().includes(q)
+          || tr.label.toLowerCase().includes(q) || tr.category.toLowerCase().includes(q);
+      });
+      $('regCountBadge').textContent = isEn ? `${state.hiddenRegisters.length} active regs` : `${state.hiddenRegisters.length} رجیستر فعال`;
+      $('regTableBody').innerHTML = rows.map(r => {
+        const tr = translateReg(r);
+        return `
         <tr class="hover:bg-slate-800/40">
           <td class="py-2 px-3 font-bold tabular text-sky-300">#${r.address}</td>
-          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300">${r.category}</span></td>
-          <td class="py-2 px-3 text-slate-200">${r.label}</td>
+          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300">${tr.category}</span></td>
+          <td class="py-2 px-3 text-slate-200">${tr.label}</td>
           <td class="py-2 px-3 font-bold tabular text-emerald-300">${r.raw}</td>
           <td class="py-2 px-3 tabular text-slate-400">${r.hex}</td>
-        </tr>`).join('') || `<tr><td colspan="5" class="text-center py-6 text-slate-400">موردی یافت نشد</td></tr>`;
+        </tr>`;
+      }).join('') || `<tr><td colspan="5" class="text-center py-6 text-slate-400">${isEn ? 'No matching registers found' : 'موردی یافت نشد'}</td></tr>`;
     }
 
     function renderEvents(events) {
-      if ($('eventCountBadge')) $('eventCountBadge').textContent = `${events.length} رویداد`;
+      state.lastEvents = events || [];
+      const isEn = state.lang === 'en';
+      const loc = isEn ? 'en-US' : 'fa-IR';
+      if ($('eventCountBadge')) $('eventCountBadge').textContent = isEn ? `${state.lastEvents.length} events` : `${state.lastEvents.length} رویداد`;
       const styleMap = {
-        ble: { label: 'بلوتوث', border: 'border-r-sky-400/60', text: 'text-sky-300 bg-sky-500/15' },
-        control: { label: 'فرمان', border: 'border-r-emerald-400/60', text: 'text-emerald-300 bg-emerald-500/15' },
-        scan: { label: 'اسکن', border: 'border-r-purple-400/60', text: 'text-purple-300 bg-purple-500/15' },
-        error: { label: 'خطا', border: 'border-r-rose-400/70', text: 'text-rose-300 bg-rose-500/15' },
-        disconnect: { label: 'قطعی', border: 'border-r-rose-400/70', text: 'text-rose-300 bg-rose-500/15' },
-        settings: { label: 'تنظیمات', border: 'border-r-amber-400/60', text: 'text-amber-300 bg-amber-500/15' }
+        ble: { label: isEn ? 'Bluetooth' : 'بلوتوث', border: 'border-sky-400/60', text: 'text-sky-300 bg-sky-500/15' },
+        control: { label: isEn ? 'Command' : 'فرمان', border: 'border-emerald-400/60', text: 'text-emerald-300 bg-emerald-500/15' },
+        scan: { label: isEn ? 'Scan' : 'اسکن', border: 'border-purple-400/60', text: 'text-purple-300 bg-purple-500/15' },
+        error: { label: isEn ? 'Error' : 'خطا', border: 'border-rose-400/70', text: 'text-rose-300 bg-rose-500/15' },
+        disconnect: { label: isEn ? 'Disconnect' : 'قطعی', border: 'border-rose-400/70', text: 'text-rose-300 bg-rose-500/15' },
+        settings: { label: isEn ? 'Settings' : 'تنظیمات', border: 'border-amber-400/60', text: 'text-amber-300 bg-amber-500/15' }
       };
-      $('eventList').innerHTML = events.length
-        ? events.map(e => {
-            const st = styleMap[e.kind] || { label: e.kind || 'سیستم', border: 'border-r-teal-400/50', text: 'text-teal-300 bg-teal-500/15' };
+      $('eventList').innerHTML = state.lastEvents.length
+        ? state.lastEvents.map(e => {
+            const st = styleMap[e.kind] || { label: e.kind || (isEn ? 'System' : 'سیستم'), border: 'border-teal-400/50', text: 'text-teal-300 bg-teal-500/15' };
             return `
-              <div class="md-subcard px-3 py-2.5 border-r-2 ${st.border}">
+              <div class="md-subcard px-3 py-2.5 event-item ${st.border}">
                 <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
                   <span class="px-2 py-0.5 rounded-full font-bold ${st.text}">${st.label}</span>
-                  <span class="tabular">${new Date(e.tsMs).toLocaleTimeString('fa-IR')}</span>
+                  <span class="tabular">${new Date(e.tsMs).toLocaleTimeString(loc)}</span>
                 </div>
-                <div class="text-slate-200 leading-relaxed">${e.message}</div>
+                <div class="text-slate-200 leading-relaxed">${translateEventMsg(e.message)}</div>
               </div>`;
           }).join('')
-        : `<div class="text-slate-400 text-center py-8">هنوز رویدادی ثبت نشده است</div>`;
+        : `<div class="text-slate-400 text-center py-8">${isEn ? 'No events recorded yet' : 'هنوز رویدادی ثبت نشده است'}</div>`;
     }
 
     function formatMins(mins) {
       const h = Math.floor(mins / 60), m = mins % 60;
+      if (state.lang === 'en') return h > 0 ? `${h}h ${m}m` : `${m}m`;
       return h > 0 ? `${h} ساعت و ${m} دقیقه` : `${m} دقیقه`;
     }
 
@@ -2252,7 +2608,7 @@
         const active = Number(b.dataset.h) === hours;
         b.className = `px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${active ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'text-slate-400 hover:text-white'}`;
       });
-      $('chartRangeInfo').textContent = 'در حال بارگذاری داده‌های بازه انتخابی...';
+      $('chartRangeInfo').textContent = state.lang === 'en' ? 'Loading selected history window...' : 'در حال بارگذاری داده‌های بازه انتخابی...';
       await refreshHistory();
     }
 
@@ -2272,15 +2628,17 @@
     }
 
     function updateMixChart(t) {
-      if (typeof Chart === 'undefined') return;
+      if (typeof Chart === 'undefined' || !t) return;
+      const isEn = state.lang === 'en';
+      const fnt = isEn ? "'Inter', 'Segoe UI', system-ui, sans-serif" : "'Vazirmatn', 'Segoe UI', sans-serif";
       const items = [
-        { label: 'ورودی AC', val: t.acInputPower || 0, color: '#34d399', bar: 'bg-emerald-400' },
-        { label: 'ورودی خورشیدی', val: t.dcInputPower || 0, color: '#fbbf24', bar: 'bg-amber-400' },
-        { label: 'خروجی AC', val: t.acOutputPower || 0, color: '#38bdf8', bar: 'bg-sky-400' },
-        { label: 'خروجی DC', val: t.dcOutputPower || 0, color: '#a78bfa', bar: 'bg-purple-400' }
+        { label: isEn ? 'AC Input' : 'ورودی AC', val: t.acInputPower || 0, color: '#34d399', bar: 'bg-emerald-400' },
+        { label: isEn ? 'Solar Input' : 'ورودی خورشیدی', val: t.dcInputPower || 0, color: '#fbbf24', bar: 'bg-amber-400' },
+        { label: isEn ? 'AC Output' : 'خروجی AC', val: t.acOutputPower || 0, color: '#38bdf8', bar: 'bg-sky-400' },
+        { label: isEn ? 'DC Output' : 'خروجی DC', val: t.dcOutputPower || 0, color: '#a78bfa', bar: 'bg-purple-400' }
       ];
       const total = items.reduce((s, x) => s + x.val, 0);
-      $('mixTotalBadge').textContent = `کل: ${total} W`;
+      $('mixTotalBadge').textContent = (isEn ? 'Total: ' : 'کل: ') + `${total} W`;
       $('mixCenterW').textContent = `${total} W`;
 
       $('mixBars').innerHTML = items.map(it => {
@@ -2310,15 +2668,16 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                rtl: true, textDirection: 'rtl',
+                rtl: !isEn, textDirection: isEn ? 'ltr' : 'rtl',
                 backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                titleFont: { family: 'Vazirmatn', weight: 'bold' },
-                bodyFont: { family: 'Vazirmatn' }
+                titleFont: { family: fnt, weight: 'bold' },
+                bodyFont: { family: fnt }
               }
             }
           }
         });
       } else {
+        state.mixChart.data.labels = items.map(x => x.label);
         state.mixChart.data.datasets[0].data = data;
         state.mixChart.update('none');
       }
@@ -2326,25 +2685,40 @@
 
     function updateCharts(historyData) {
       if (typeof Chart === 'undefined' || !historyData) return;
+      state.lastHist = historyData;
+      const isEn = state.lang === 'en';
+      const isDark = document.documentElement.classList.contains('dark');
+      const loc = isEn ? 'en-US' : 'fa-IR';
+      const fnt = isEn ? "'Inter', 'Segoe UI', system-ui, sans-serif" : "'Vazirmatn', 'Segoe UI', sans-serif";
+      const legClr = isDark ? '#e2e8f0' : '#0f172a';
+      const tickClr = isDark ? '#94a3b8' : '#475569';
+      const gridClr = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.08)';
+
       const points = historyData.points || [];
       const st = historyData.stats || {};
 
-      const rangeText = historyData.hours === 1 ? '۱ ساعت گذشته'
-        : historyData.hours === 4 ? '۴ ساعت گذشته'
-        : historyData.hours === 24 ? '۲۴ ساعت گذشته' : '۷ روز گذشته';
+      const rangeText = isEn
+        ? (historyData.hours === 1 ? 'Last 1 hour' : historyData.hours === 4 ? 'Last 4 hours' : historyData.hours === 24 ? 'Last 24 hours' : 'Last 7 days')
+        : (historyData.hours === 1 ? '۱ ساعت گذشته' : historyData.hours === 4 ? '۴ ساعت گذشته' : historyData.hours === 24 ? '۲۴ ساعت گذشته' : '۷ روز گذشته');
 
-      const fromStr = historyData.fromMs ? new Date(historyData.fromMs).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) : '--';
-      const toStr = historyData.toMs ? new Date(historyData.toMs).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) : '--';
-      const stepNote = historyData.bucketSeconds > 0 ? `میانگین هر ${historyData.bucketSeconds >= 60 ? (historyData.bucketSeconds / 60) + ' دقیقه' : historyData.bucketSeconds + ' ثانیه'}` : 'داده خام';
-      $('chartRangeInfo').textContent = `بازه انتخابی: ${rangeText} · داده ثبت‌شده از ${fromStr} تا ${toStr} (${historyData.totalSamples ?? points.length} نمونه · ${stepNote})`;
+      const fromStr = historyData.fromMs ? new Date(historyData.fromMs).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) : '--';
+      const toStr = historyData.toMs ? new Date(historyData.toMs).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) : '--';
+      const stepNote = historyData.bucketSeconds > 0
+        ? (isEn
+          ? `${historyData.bucketSeconds >= 60 ? (historyData.bucketSeconds / 60) + 'm' : historyData.bucketSeconds + 's'} avg`
+          : `میانگین هر ${historyData.bucketSeconds >= 60 ? (historyData.bucketSeconds / 60) + ' دقیقه' : historyData.bucketSeconds + ' ثانیه'}`)
+        : (isEn ? 'raw samples' : 'داده خام');
+      $('chartRangeInfo').textContent = isEn
+        ? `Window: ${rangeText} · Recorded ${fromStr} – ${toStr} (${historyData.totalSamples ?? points.length} samples · ${stepNote})`
+        : `بازه انتخابی: ${rangeText} · داده ثبت‌شده از ${fromStr} تا ${toStr} (${historyData.totalSamples ?? points.length} نمونه · ${stepNote})`;
 
-      $('statSocRange').textContent = st.minSoc != null ? `${st.minSoc}% تا ${st.maxSoc}%` : '--';
+      $('statSocRange').textContent = st.minSoc != null ? `${st.minSoc}% – ${st.maxSoc}%` : '--';
       $('statOutRange').textContent = st.avgOutW != null ? `${st.avgOutW}W / ${st.maxOutW}W` : '--';
       $('statInRange').textContent = st.avgInW != null ? `${st.avgInW}W / ${st.maxInW}W` : '--';
-      $('statVoltRange').textContent = st.minPackV != null ? `${st.minPackV}V تا ${st.maxPackV}V` : '--';
+      $('statVoltRange').textContent = st.minPackV != null ? `${st.minPackV}V – ${st.maxPackV}V` : '--';
 
       const useDate = historyData.hours > 24;
-      const labels = points.map(p => new Date(p.tsMs).toLocaleTimeString('fa-IR',
+      const labels = points.map(p => new Date(p.tsMs).toLocaleTimeString(loc,
         useDate ? { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' } : { hour: '2-digit', minute: '2-digit' }));
       const socData = points.map(p => p.soc);
       const inData = points.map(p => p.acIn + p.dcIn);
@@ -2353,14 +2727,16 @@
       const tempV = points.map(p => p.tempAmbient);
 
       const commonTooltip = {
-        rtl: true, textDirection: 'rtl',
-        backgroundColor: 'rgba(11, 16, 23, 0.95)',
+        rtl: !isEn, textDirection: isEn ? 'ltr' : 'rtl',
+        backgroundColor: isDark ? 'rgba(11, 16, 23, 0.95)' : 'rgba(255, 255, 255, 0.96)',
+        titleColor: isDark ? '#f8fafc' : '#0f172a',
+        bodyColor: isDark ? '#e2e8f0' : '#334155',
         borderColor: 'rgba(148, 163, 184, 0.25)',
         borderWidth: 1,
         padding: 12,
         cornerRadius: 12,
-        titleFont: { family: 'Vazirmatn', size: 12, weight: 'bold' },
-        bodyFont: { family: 'Vazirmatn', size: 12 }
+        titleFont: { family: fnt, size: 12, weight: 'bold' },
+        bodyFont: { family: fnt, size: 12 }
       };
 
       const pCtx = $('powerChart').getContext('2d');
@@ -2371,19 +2747,19 @@
             labels,
             datasets: [
               {
-                label: 'شارژ باتری (%)', data: socData, yAxisID: 'ySoc',
+                label: isEn ? 'Battery (%)' : 'شارژ باتری (%)', data: socData, yAxisID: 'ySoc',
                 borderColor: '#34d399', borderWidth: 2.5,
                 backgroundColor: makeGrad(pCtx, 52, 211, 153, 0.34),
                 fill: true, tension: 0.42, pointRadius: 0, pointHitRadius: 18, pointHoverRadius: 6, pointHoverBackgroundColor: '#34d399'
               },
               {
-                label: 'توان ورودی (W)', data: inData, yAxisID: 'yWatt',
+                label: isEn ? 'Input (W)' : 'توان ورودی (W)', data: inData, yAxisID: 'yWatt',
                 borderColor: '#fbbf24', borderWidth: 2.2,
                 backgroundColor: makeGrad(pCtx, 251, 191, 36, 0.22),
                 fill: true, tension: 0.38, pointRadius: 0, pointHitRadius: 18, pointHoverRadius: 5, pointHoverBackgroundColor: '#fbbf24'
               },
               {
-                label: 'توان خروجی (W)', data: outData, yAxisID: 'yWatt',
+                label: isEn ? 'Output (W)' : 'توان خروجی (W)', data: outData, yAxisID: 'yWatt',
                 borderColor: '#38bdf8', borderWidth: 2.5,
                 backgroundColor: makeGrad(pCtx, 56, 189, 248, 0.26),
                 fill: true, tension: 0.42, pointRadius: 0, pointHitRadius: 18, pointHoverRadius: 6, pointHoverBackgroundColor: '#38bdf8'
@@ -2394,13 +2770,13 @@
             responsive: true, maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: { labels: { color: '#e2e8f0', usePointStyle: true, pointStyle: 'circle', padding: 16, font: { family: 'Vazirmatn', size: 12 } } },
+              legend: { rtl: !isEn, labels: { color: legClr, usePointStyle: true, pointStyle: 'circle', padding: 16, font: { family: fnt, size: 12 } } },
               tooltip: commonTooltip
             },
             scales: {
-              x: { ticks: { color: '#94a3b8', maxTicksLimit: 8, font: { family: 'Vazirmatn', size: 11 } }, grid: { display: false } },
-              ySoc: { position: 'right', min: 0, max: 100, ticks: { color: '#34d399', callback: v => v + '%', font: { family: 'Vazirmatn', size: 11 } }, grid: { color: 'rgba(148,163,184,0.08)', tickBorderDash: [4, 4] } },
-              yWatt: { position: 'left', beginAtZero: true, suggestedMax: 150, ticks: { color: '#38bdf8', callback: v => v + ' W', font: { family: 'Vazirmatn', size: 11 } }, grid: { display: false } }
+              x: { ticks: { color: tickClr, maxTicksLimit: 8, font: { family: fnt, size: 11 } }, grid: { display: false } },
+              ySoc: { position: isEn ? 'left' : 'right', min: 0, max: 100, ticks: { color: '#34d399', callback: v => v + '%', font: { family: fnt, size: 11 } }, grid: { color: gridClr, tickBorderDash: [4, 4] } },
+              yWatt: { position: isEn ? 'right' : 'left', beginAtZero: true, suggestedMax: 150, ticks: { color: '#38bdf8', callback: v => v + ' W', font: { family: fnt, size: 11 } }, grid: { display: false } }
             }
           }
         });
@@ -2420,13 +2796,13 @@
             labels,
             datasets: [
               {
-                label: 'ولتاژ پک (V)', data: packV, yAxisID: 'yV',
+                label: isEn ? 'Pack Voltage (V)' : 'ولتاژ پک (V)', data: packV, yAxisID: 'yV',
                 borderColor: '#a78bfa', borderWidth: 2.5,
                 backgroundColor: makeGrad(vCtx, 167, 139, 250, 0.34),
                 fill: true, tension: 0.42, pointRadius: 0, pointHitRadius: 18, pointHoverRadius: 6, pointHoverBackgroundColor: '#a78bfa'
               },
               {
-                label: 'دمای باتری (°C)', data: tempV, yAxisID: 'yT',
+                label: isEn ? 'Battery Temp (°C)' : 'دمای باتری (°C)', data: tempV, yAxisID: 'yT',
                 borderColor: '#fb7185', borderWidth: 2.2,
                 backgroundColor: makeGrad(vCtx, 251, 113, 133, 0.18),
                 fill: false, tension: 0.35, pointRadius: 0, pointHitRadius: 18, pointHoverRadius: 5, pointHoverBackgroundColor: '#fb7185'
@@ -2437,19 +2813,19 @@
             responsive: true, maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: { labels: { color: '#e2e8f0', usePointStyle: true, pointStyle: 'circle', font: { family: 'Vazirmatn', size: 11 } } },
+              legend: { rtl: !isEn, labels: { color: legClr, usePointStyle: true, pointStyle: 'circle', font: { family: fnt, size: 11 } } },
               tooltip: commonTooltip
             },
             scales: {
-              x: { ticks: { color: '#94a3b8', maxTicksLimit: 6, font: { family: 'Vazirmatn', size: 11 } }, grid: { display: false } },
+              x: { ticks: { color: tickClr, maxTicksLimit: 6, font: { family: fnt, size: 11 } }, grid: { display: false } },
               yV: {
-                position: 'right', suggestedMin: 31.5, suggestedMax: 34.0,
-                ticks: { color: '#c4b5fd', callback: v => Number(v).toFixed(2) + ' V', font: { family: 'Vazirmatn', size: 11 } },
-                grid: { color: 'rgba(148,163,184,0.08)' }
+                position: isEn ? 'left' : 'right', suggestedMin: 31.5, suggestedMax: 34.0,
+                ticks: { color: '#a78bfa', callback: v => Number(v).toFixed(2) + ' V', font: { family: fnt, size: 11 } },
+                grid: { color: gridClr }
               },
               yT: {
-                position: 'left', suggestedMin: 15, suggestedMax: 45,
-                ticks: { color: '#fda4af', callback: v => v + '°C', font: { family: 'Vazirmatn', size: 11 } },
+                position: isEn ? 'right' : 'left', suggestedMin: 15, suggestedMax: 45,
+                ticks: { color: '#fda4af', callback: v => v + '°C', font: { family: fnt, size: 11 } },
                 grid: { display: false }
               }
             }
@@ -2463,6 +2839,12 @@
       }
     }
 
+    (() => {
+      let savedTheme = 'dark', savedLang = 'fa';
+      try { savedTheme = localStorage.getItem('ac70p_theme') || 'dark'; savedLang = localStorage.getItem('ac70p_lang') || 'fa'; } catch {}
+      applyTheme(savedTheme !== 'light', false);
+      applyLang(savedLang, false);
+    })();
     refreshNow();
     refreshHistory();
     resetPollTimer(5);
