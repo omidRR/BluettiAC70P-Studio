@@ -13,6 +13,7 @@ namespace BluettiAC70P.Bluetooth;
 
 internal sealed class Ac70pBleClient : IAsyncDisposable
 {
+    private static readonly Guid ServiceUuid = new("0000ff00-0000-1000-8000-00805f9b34fb");
     private static readonly Guid NotifyUuid = new("0000ff01-0000-1000-8000-00805f9b34fb");
     private static readonly Guid WriteUuid = new("0000ff02-0000-1000-8000-00805f9b34fb");
 
@@ -155,8 +156,7 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
                                 {
                                     Name = string.IsNullOrWhiteSpace(name) ? prev.Name : name,
                                     Model = string.IsNullOrEmpty(model) ? prev.Model : model,
-                                    IsBluetti = prev.IsBluetti || isBluetti,
-                                    IsConnected = prev.IsConnected || onlyConnected
+                                    IsBluetti = prev.IsBluetti || isBluetti
                                 };
                             }
                             else
@@ -168,7 +168,7 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
                                     0,
                                     isBluetti,
                                     EncryptedLikely: isBluetti,
-                                    IsConnected: onlyConnected);
+                                    IsConnected: false);
                             }
                         }
                     }
@@ -321,7 +321,12 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
 
             var (notify, write) = await DiscoverCharacteristicsAsync(_device, ct);
             if (notify is null || write is null)
-                throw new IOException("سرویس GATT بلوتی (FF01/FF02) روی دستگاه یافت نشد.");
+            {
+                await Task.Delay(450, ct);
+                (notify, write) = await DiscoverCharacteristicsAsync(_device, ct);
+            }
+            if (notify is null || write is null)
+                throw new IOException("سرویس GATT بلوتی (FF01/FF02) روی دستگاه یافت نشد (ممکن است دستگاه به موبایل یا برنامه دیگری متصل باشد).");
 
             _notifyChar = notify;
             _writeChar = write;
@@ -337,10 +342,10 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
                 throw new IOException($"خطا در اشتراک نوتیفیکیشن FF01: {subStatus}");
 
             using var kexWaitCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            kexWaitCts.CancelAfter(TimeSpan.FromSeconds(6));
+            kexWaitCts.CancelAfter(TimeSpan.FromSeconds(8));
             try
             {
-                var firstWait = Task.Delay(1500, ct);
+                var firstWait = Task.Delay(3500, ct);
                 var completed = await Task.WhenAny(_kexReadyTcs.Task, firstWait);
                 if (completed == _kexReadyTcs.Task)
                 {
@@ -354,7 +359,29 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
                 }
                 else
                 {
-                    _log($"دستگاه {_deviceName}: اتصال باز آماده شد.");
+                    // Probe once to verify whether device speaks plain Modbus or triggers delayed KEX
+                    using var probeCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    probeCts.CancelAfter(TimeSpan.FromMilliseconds(2500));
+                    byte[]? probeResp = null;
+                    try
+                    {
+                        probeResp = await SendModbusCommandAsync(ModbusCodec.BuildReadRequest(102, 1), ModbusCodec.FunctionRead, probeCts.Token);
+                    }
+                    catch { /* handled below */ }
+
+                    if (_isEncrypted || _crypto.HasStartedHandshake)
+                    {
+                        await _kexReadyTcs.Task.WaitAsync(kexWaitCts.Token);
+                        _log($"دستگاه {_deviceName}: دست‌دهی رمزنگاری بلوتی تکمیل شد.");
+                    }
+                    else if (probeResp is { Length: >= 2 })
+                    {
+                        _log($"دستگاه {_deviceName}: اتصال باز آماده شد.");
+                    }
+                    else
+                    {
+                        throw new IOException("دستگاه AC70P به دست‌دهی بلوتوث پاسخ نداد (ممکن است هنوز به گوشی یا نشست قبلی متصل باشد).");
+                    }
                 }
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -436,6 +463,9 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
                     acInW = ModbusCodec.ReadUInt16(b140, 140, 146);
                 }
             }
+
+            if (b100 is null && b122 is null && dcOutW is null)
+                throw new IOException("ارتباط با رجیسترهای اصلی AC70P برقرار نشد؛ اتصال مجدد انجام می‌شود.");
 
             // 3. Total energy generation/usage (154)
             var b154 = await TryReadBlockAsync(154, 1, ct);
@@ -587,6 +617,9 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
                 else
                     minEmpty = mins;
             }
+
+            if (!soc.HasValue && !packVolt.HasValue && b100 is null && b122 is null)
+                throw new IOException("پاسخی از رجیسترهای AC70P دریافت نشد؛ نشست بلوتوث بازنشانی می‌شود.");
 
             var resolvedCapacityWh = DeviceCatalog.ResolveCapacityWh(deviceType, _deviceName);
 
@@ -874,7 +907,28 @@ internal sealed class Ac70pBleClient : IAsyncDisposable
         BluetoothLEDevice dev,
         CancellationToken ct)
     {
-        foreach (var mode in new[] { BluetoothCacheMode.Cached, BluetoothCacheMode.Uncached })
+        // Query FF00 directly uncached first to avoid stale Windows GATT cache after reconnects
+        try
+        {
+            var direct = await dev.GetGattServicesForUuidAsync(ServiceUuid, BluetoothCacheMode.Uncached).AsTask(ct);
+            if (direct.Status == GattCommunicationStatus.Success)
+            {
+                foreach (var svc in direct.Services)
+                {
+                    _services.Add(svc);
+                    var nRes = await svc.GetCharacteristicsForUuidAsync(NotifyUuid, BluetoothCacheMode.Uncached).AsTask(ct);
+                    var wRes = await svc.GetCharacteristicsForUuidAsync(WriteUuid, BluetoothCacheMode.Uncached).AsTask(ct);
+                    if (nRes.Status == GattCommunicationStatus.Success && nRes.Characteristics.Count > 0 &&
+                        wRes.Status == GattCommunicationStatus.Success && wRes.Characteristics.Count > 0)
+                    {
+                        return (nRes.Characteristics[0], wRes.Characteristics[0]);
+                    }
+                }
+            }
+        }
+        catch when (!ct.IsCancellationRequested) { /* fall through to full service enumeration */ }
+
+        foreach (var mode in new[] { BluetoothCacheMode.Uncached, BluetoothCacheMode.Cached })
         {
             var svcRes = await dev.GetGattServicesAsync(mode).AsTask(ct);
             if (svcRes.Status != GattCommunicationStatus.Success || svcRes.Services.Count == 0)

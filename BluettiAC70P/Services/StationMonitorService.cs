@@ -37,6 +37,7 @@ internal sealed class StationMonitorService : BackgroundService
     private int _consecutiveFailures;
     private DateTimeOffset _lastSavedHistoryAt = DateTimeOffset.MinValue;
     private int _lowBatteryStreak;
+    private long _connectionEpoch;
 
     public int ConsecutiveFailures
     {
@@ -125,11 +126,11 @@ internal sealed class StationMonitorService : BackgroundService
 
     public async Task<(bool Connected, bool AlreadyConnected, BleDeviceCandidate? Selected, BleScanResult Scan)> AutoDetectAndConnectAsync(CancellationToken ct)
     {
-        // Fast path: already connected and responsive -> verify live read instead of failing or disconnecting
-        if (BuildActiveConnectedCandidate() is { } active)
+        // Fast path: already connected and delivering real telemetry
+        if (BuildActiveConnectedCandidate() is { } active && LatestTelemetry.Connected && LatestTelemetry.Soc.HasValue)
         {
             await PollOnceAsync(ct);
-            if (LatestTelemetry.Connected)
+            if (LatestTelemetry.Connected && LatestTelemetry.Soc.HasValue)
                 return (true, true, active, new BleScanResult("on", [active]));
         }
 
@@ -159,6 +160,8 @@ internal sealed class StationMonitorService : BackgroundService
         lock (_stateLock)
         {
             _consecutiveFailures = 0;
+            if (!alreadyTarget)
+                _connectionEpoch++;
             _config = _config with
             {
                 MacAddress = normalizedMac,
@@ -169,6 +172,7 @@ internal sealed class StationMonitorService : BackgroundService
             {
                 _latest = _latest with
                 {
+                    Connected = false,
                     MacAddress = updated.MacAddress,
                     DeviceName = updated.DeviceName,
                     StatusNote = "در حال اتصال بلوتوث...",
@@ -185,12 +189,15 @@ internal sealed class StationMonitorService : BackgroundService
         }
 
         await PollOnceAsync(ct);
+        if (!LatestTelemetry.Connected)
+            throw new IOException(LatestTelemetry.LastError ?? "اتصال به دستگاه بلوتوث برقرار نشد.");
     }
 
     public async Task DisconnectAsync()
     {
         lock (_stateLock)
         {
+            _connectionEpoch++;
             _consecutiveFailures = 0;
             _config = _config with { MacAddress = string.Empty, DeviceName = string.Empty };
             _latest = _latest with
@@ -204,6 +211,17 @@ internal sealed class StationMonitorService : BackgroundService
         }
         _store.SaveConfig(_config);
         await _ble.DisconnectAsync();
+        lock (_stateLock)
+        {
+            _latest = _latest with
+            {
+                Connected = false,
+                MacAddress = string.Empty,
+                DeviceName = string.Empty,
+                StatusNote = "اتصال قطع شد",
+                LastError = null
+            };
+        }
         _store.AddEvent("disconnect", "اتصال توسط کاربر قطع شد.");
     }
 
@@ -319,7 +337,13 @@ internal sealed class StationMonitorService : BackgroundService
         await _pollLock.WaitAsync(ct);
         try
         {
-            var cfg = CurrentConfig;
+            AppConfig cfg;
+            long epoch;
+            lock (_stateLock)
+            {
+                cfg = _config;
+                epoch = _connectionEpoch;
+            }
             if (string.IsNullOrEmpty(cfg.MacAddress))
                 return;
 
@@ -331,6 +355,8 @@ internal sealed class StationMonitorService : BackgroundService
                 var reading = await _ble.PollAc70pAsync(ct);
                 lock (_stateLock)
                 {
+                    if (epoch != _connectionEpoch || string.IsNullOrEmpty(_config.MacAddress))
+                        return;
                     _consecutiveFailures = 0;
                     _latest = reading;
                 }
@@ -346,24 +372,32 @@ internal sealed class StationMonitorService : BackgroundService
             }
             catch (Exception ex) when (!ct.IsCancellationRequested)
             {
-                int failCount;
+                int failCount = 0;
+                bool activeTarget;
                 lock (_stateLock)
                 {
-                    _consecutiveFailures++;
-                    failCount = _consecutiveFailures;
-                    _latest = _latest with
+                    activeTarget = epoch == _connectionEpoch && !string.IsNullOrEmpty(_config.MacAddress);
+                    if (activeTarget)
                     {
-                        Connected = false,
-                        Timestamp = DateTimeOffset.UtcNow,
-                        StatusNote = failCount < 4
-                            ? $"تلاش مجدد اتصال بلوتوث ({failCount} از ۴)..."
-                            : "اتصال بلوتوث پس از ۴ تلاش برقرار نشد",
-                        LastError = ex.Message
-                    };
+                        _consecutiveFailures++;
+                        failCount = _consecutiveFailures;
+                        _latest = _latest with
+                        {
+                            Connected = false,
+                            Timestamp = DateTimeOffset.UtcNow,
+                            StatusNote = failCount < 4
+                                ? $"تلاش مجدد اتصال بلوتوث ({failCount} از ۴)..."
+                                : "اتصال بلوتوث پس از ۴ تلاش برقرار نشد",
+                            LastError = ex.Message
+                        };
+                    }
                 }
-                _store.AddEvent("error", $"تلاش ناموفق بلوتوث ({failCount}/4): {ex.Message}");
-                if (failCount == 4)
-                    _store.AddEvent("disconnect", "هشدار: پس از ۴ بار تلاش متوالی ارتباط با AC70P برقرار نشد (پایش خودکار ادامه دارد).");
+                if (activeTarget)
+                {
+                    _store.AddEvent("error", $"تلاش ناموفق بلوتوث ({failCount}/4): {ex.Message}");
+                    if (failCount == 4)
+                        _store.AddEvent("disconnect", "هشدار: پس از ۴ بار تلاش متوالی ارتباط با AC70P برقرار نشد (پایش خودکار ادامه دارد).");
+                }
                 await _ble.DisconnectAsync();
             }
         }
